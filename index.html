@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>thebasecamp — Business Management Article</title>
+
+  <!-- Classical Editorial Serif (Source Serif 4) & Institutional Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              DEFAULT: '#FFFFFF',
+              soft: '#FAF8F8',
+              rule: '#E4DCDD',
+              ruleSoft: '#EEE9EA'
+            },
+            ink: {
+              DEFAULT: '#120E0F',
+              body: '#2C2527',
+              muted: '#66595D'
+            },
+            maroon: {
+              deep: '#470A15',
+              DEFAULT: '#5C0F1C',
+              accent: '#82192C',
+              mid: '#A86672',
+              soft: '#F4ECEE'
+            }
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'Cambria', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html, body {
+      background-color: #FFFFFF;
+      color: #120E0F;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Editorial drop cap */
+    .editorial-dropcap::first-letter {
+      float: left;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 3.35rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-right: 0.55rem;
+      padding-top: 0.24rem;
+      color: #120E0F;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Refined navigation underline */
+    .nav-link {
+      position: relative;
+      padding: 0.25rem 0;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 1.5px;
+      background-color: #5C0F1C;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Rail active marker */
+    .toc-link {
+      border-left: 2px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .toc-link.is-active {
+      border-left-color: #5C0F1C;
+      color: #120E0F;
+      font-weight: 600;
+    }
+
+    /* Interactive donut slices */
+    .donut-seg {
+      cursor: pointer;
+      transition: stroke-width 0.18s ease, opacity 0.18s ease;
+    }
+    .donut-seg:focus {
+      outline: none;
+    }
+
+    /* Quiet video hover */
+    .video-thumb {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .video-frame:hover .video-thumb {
+      transform: scale(1.02);
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-maroon selection:text-white">
+
+  <!-- =====================================================================
+       TOP HEADER — Deep Maroon Band + Minimal Masthead Bar
+       ===================================================================== -->
+  <header class="fixed inset-x-0 top-0 z-50 border-t-[8px] border-t-maroon-deep border-b border-paper-rule bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-[66px] max-w-[1060px] items-center justify-between gap-6 px-5 sm:px-8">
+      <a href="#top" class="font-serif text-[1.45rem] font-bold tracking-tight text-ink transition hover:text-maroon sm:text-[1.55rem]">
+        thebasecamp
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-body md:flex">
+        <a href="#article" class="nav-link transition hover:text-maroon" data-nav="article">Article</a>
+        <a href="#videos" class="nav-link transition hover:text-maroon" data-nav="videos">Videos</a>
+        <a href="#infographic" class="nav-link transition hover:text-maroon" data-nav="infographic">Infographic</a>
+        <a href="#outlets" class="nav-link transition hover:text-maroon" data-nav="outlets">Outlets</a>
+      </nav>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        onclick="toggleMobileMenu()"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+        class="flex h-9 w-9 items-center justify-center border border-paper-rule bg-white text-ink transition hover:border-maroon hover:text-maroon md:hidden"
+      >
+        <svg id="menuIconOpen" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-paper-rule bg-paper-soft px-5 py-1.5 md:hidden">
+      <div class="flex flex-col divide-y divide-paper-ruleSoft text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-body">
+        <a href="#article" onclick="closeMobileMenu()" class="py-3 transition hover:text-maroon">Article</a>
+        <a href="#videos" onclick="closeMobileMenu()" class="py-3 transition hover:text-maroon">Videos</a>
+        <a href="#infographic" onclick="closeMobileMenu()" class="py-3 transition hover:text-maroon">Infographic</a>
+        <a href="#outlets" onclick="closeMobileMenu()" class="py-3 transition hover:text-maroon">Outlets</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-[74px]">
+    <!-- =====================================================================
+         MASTHEAD — Minimal Institutional Title & Key Metrics Bar
+         ===================================================================== -->
+    <section class="bg-white pt-12 pb-10 sm:pt-16 sm:pb-12">
+      <div class="mx-auto max-w-[1060px] px-5 sm:px-8">
+        <div class="mx-auto max-w-[760px] text-center">
+          <div class="flex items-center justify-center gap-3">
+            <span class="h-px w-8 bg-paper-rule sm:w-12"></span>
+            <span class="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-maroon">
+              Management Article &middot; December 2026
+            </span>
+            <span class="h-px w-8 bg-paper-rule sm:w-12"></span>
+          </div>
+
+          <h1 class="mt-6 font-serif text-[2.15rem] font-bold leading-[1.12] tracking-[-0.015em] text-ink sm:text-[2.85rem] lg:text-[3.1rem]">
+            The Basecamp: Operational Discipline in Late-Night Hospitality
+          </h1>
+
+          <p class="mt-4 font-serif text-[16.5px] italic leading-relaxed text-ink-muted sm:text-[18px]">
+            Leadership, lean cost control, and everyday execution under Encik Muhammad Harith Mirza.
+          </p>
+        </div>
+
+        <!-- Three Headline Figures (Single Source of Truth) -->
+        <div class="mt-10 border-t-[4px] border-t-maroon border-x border-b border-paper-rule bg-white sm:mt-12">
+          <div class="grid grid-cols-1 divide-y divide-paper-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div class="px-6 py-6 text-center">
+              <div class="font-serif text-[1.65rem] font-bold tabular-nums tracking-tight text-maroon sm:text-[1.8rem]">
+                RM3,800 &ndash; RM4,000
+              </div>
+              <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Daily Revenue Target
+              </div>
+            </div>
+
+            <div class="px-6 py-6 text-center">
+              <div class="font-serif text-[1.65rem] font-bold tabular-nums tracking-tight text-maroon sm:text-[1.8rem]">
+                13% / 35%
+              </div>
+              <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Payroll / COGS Share
+              </div>
+            </div>
+
+            <div class="px-6 py-6 text-center">
+              <div class="font-serif text-[1.65rem] font-bold tabular-nums tracking-tight text-maroon sm:text-[1.8rem]">
+                4.8 / 5.0
+              </div>
+              <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Rating &middot; 330+ Reviews
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PUBLICATION GRID — Sticky Rail + Focused Long-Form Sections
+         ===================================================================== -->
+    <div class="mx-auto max-w-[1060px] px-5 pb-24 sm:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+
+        <!-- Left Navigation Rail -->
+        <aside class="lg:col-span-3">
+          <div class="border border-paper-rule bg-paper-soft p-5 lg:sticky lg:top-24">
+            <div class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink">
+              In This Report
+            </div>
+            <nav aria-label="Report contents" class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink-muted lg:flex-col lg:gap-0 lg:space-y-0.5 lg:border-l lg:border-paper-rule">
+              <a href="#article" class="toc-link py-1.5 pl-3 transition hover:text-maroon" data-toc="article">Article</a>
+              <a href="#videos" class="toc-link py-1.5 pl-3 transition hover:text-maroon" data-toc="videos">Videos</a>
+              <a href="#infographic" class="toc-link py-1.5 pl-3 transition hover:text-maroon" data-toc="infographic">Infographic</a>
+              <a href="#outlets" class="toc-link py-1.5 pl-3 transition hover:text-maroon" data-toc="outlets">Outlets</a>
+            </nav>
+
+            <div class="mt-6 hidden border-t border-paper-rule pt-4 text-[11.5px] leading-relaxed text-ink-muted lg:block">
+              <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon">Fieldwork Basis</div>
+              <p class="mt-2">UiTM Business Management Interview (11 pp.) &middot; Selangor, Malaysia</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Editorial Column -->
+        <div class="min-w-0 lg:col-span-9">
+
+          <!-- ===============================================================
+               ARTICLE — Concise, Zero-Redundancy Long-Form Analysis
+               =============================================================== -->
+          <section id="article" class="scroll-mt-24">
+            <div class="clearfix font-serif text-[16.5px] leading-[1.82] text-ink-body sm:text-[17px]">
+              <figure class="mb-6 w-full sm:float-right sm:mb-4 sm:ml-8 sm:w-[270px]">
+                <div class="overflow-hidden border border-[#D4CBCD] bg-[#E8E6E6]">
+                  <svg viewBox="0 0 400 265" class="block h-auto w-full" role="img" aria-label="Monochrome editorial sketch of a barista operating a manual espresso machine">
+                    <defs>
+                      <linearGradient id="bwWall" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#D2D0D0" />
+                        <stop offset="65%" stop-color="#BEBCBC" />
+                        <stop offset="100%" stop-color="#9A9797" />
+                      </linearGradient>
+                      <linearGradient id="bwLampBeam" x1="0.5" y1="0" x2="0.5" y2="1">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="bwSteel" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#5C5A5B" />
+                        <stop offset="28%" stop-color="#D9D7D7" />
+                        <stop offset="52%" stop-color="#A8A5A6" />
+                        <stop offset="82%" stop-color="#E5E3E3" />
+                        <stop offset="100%" stop-color="#484647" />
+                      </linearGradient>
+                      <linearGradient id="bwDarkMetal" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3A3839" />
+                        <stop offset="100%" stop-color="#171516" />
+                      </linearGradient>
+                      <linearGradient id="bwCounter" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4A4748" />
+                        <stop offset="22%" stop-color="#292627" />
+                        <stop offset="100%" stop-color="#141213" />
+                      </linearGradient>
+                      <clipPath id="bwFrame">
+                        <rect x="0" y="0" width="400" height="265" />
+                      </clipPath>
+                    </defs>
+
+                    <g clip-path="url(#bwFrame)">
+                      <rect x="0" y="0" width="400" height="265" fill="url(#bwWall)" />
+                      <g stroke="#B2AFAF" stroke-width="0.9" opacity="0.7">
+                        <line x1="0" y1="36" x2="400" y2="36" />
+                        <line x1="0" y1="68" x2="400" y2="68" />
+                        <line x1="0" y1="100" x2="400" y2="100" />
+                        <line x1="0" y1="132" x2="400" y2="132" />
+                        <line x1="0" y1="164" x2="400" y2="164" />
+                        <line x1="60" y1="0" x2="60" y2="36" />
+                        <line x1="140" y1="0" x2="140" y2="36" />
+                        <line x1="220" y1="0" x2="220" y2="36" />
+                        <line x1="300" y1="0" x2="300" y2="36" />
+                        <line x1="100" y1="36" x2="100" y2="68" />
+                        <line x1="180" y1="36" x2="180" y2="68" />
+                        <line x1="260" y1="36" x2="260" y2="68" />
+                        <line x1="340" y1="36" x2="340" y2="68" />
+                        <line x1="60" y1="68" x2="60" y2="100" />
+                        <line x1="140" y1="68" x2="140" y2="100" />
+                        <line x1="300" y1="68" x2="300" y2="100" />
+                        <line x1="100" y1="100" x2="100" y2="132" />
+                        <line x1="220" y1="100" x2="220" y2="132" />
+                        <line x1="340" y1="100" x2="340" y2="132" />
+                      </g>
+
+                      <polygon points="242,26 112,205 372,205" fill="url(#bwLampBeam)" />
+                      <line x1="242" y1="0" x2="242" y2="18" stroke="#222021" stroke-width="2" />
+                      <path d="M225,28 Q242,10 259,28 Z" fill="#232122" />
+                      <ellipse cx="242" cy="28" rx="17" ry="3.5" fill="#F2F1F1" />
+
+                      <rect x="20" y="72" width="102" height="5" fill="#3B3839" />
+                      <rect x="30" y="45" width="16" height="27" rx="1.5" fill="#777475" />
+                      <rect x="33" y="41" width="10" height="4" fill="#3D3A3B" />
+                      <rect x="52" y="51" width="14" height="21" rx="1" fill="#5D5A5B" />
+                      <rect x="74" y="42" width="18" height="30" rx="2" fill="#8E8B8C" />
+                      <rect x="78" y="38" width="10" height="4" fill="#464344" />
+                      <rect x="98" y="54" width="12" height="18" rx="1" fill="#4B4849" />
+                      <rect x="20" y="122" width="84" height="5" fill="#3B3839" />
+                      <rect x="28" y="101" width="22" height="21" rx="1" fill="#636061" />
+                      <rect x="56" y="106" width="16" height="16" rx="1" fill="#999696" />
+
+                      <rect x="348" y="138" width="38" height="72" rx="2" fill="#292728" />
+                      <path d="M352,138 L345,98 L389,98 L382,138 Z" fill="#4F4C4D" opacity="0.88" />
+                      <ellipse cx="367" cy="98" rx="22" ry="4" fill="#6F6C6D" />
+                      <rect x="357" y="121" width="20" height="16" fill="#2E2A2B" opacity="0.8" />
+                      <rect x="353" y="149" width="28" height="12" rx="1" fill="#8C898A" />
+
+                      <g fill="#EAE9E9" stroke="#5A5758" stroke-width="1">
+                        <rect x="218" y="84" width="18" height="15" rx="2" />
+                        <rect x="239" y="84" width="18" height="15" rx="2" />
+                        <rect x="260" y="84" width="18" height="15" rx="2" />
+                        <rect x="228" y="70" width="17" height="14" rx="2" />
+                        <rect x="249" y="70" width="17" height="14" rx="2" />
+                        <rect x="292" y="86" width="19" height="13" rx="2" />
+                      </g>
+                      <rect x="196" y="96" width="136" height="3.5" rx="1" fill="#3B393A" />
+                      <rect x="196" y="99" width="136" height="38" rx="2" fill="url(#bwSteel)" stroke="#2E2C2D" stroke-width="1.2" />
+                      <rect x="200" y="103" width="128" height="22" fill="url(#bwDarkMetal)" />
+                      <circle cx="264" cy="114" r="7.5" fill="#ECEBEB" stroke="#757273" stroke-width="1.2" />
+                      <line x1="264" y1="114" x2="268" y2="110" stroke="#1E1C1D" stroke-width="1.3" />
+                      <g fill="#B9B6B6">
+                        <rect x="214" y="109" width="7" height="5" rx="1" />
+                        <rect x="225" y="109" width="7" height="5" rx="1" />
+                        <rect x="236" y="109" width="7" height="5" rx="1" />
+                        <rect x="285" y="109" width="7" height="5" rx="1" />
+                        <rect x="296" y="109" width="7" height="5" rx="1" />
+                        <rect x="307" y="109" width="7" height="5" rx="1" />
+                      </g>
+                      <rect x="204" y="137" width="120" height="58" fill="#1F1D1E" />
+                      <rect x="196" y="137" width="12" height="63" fill="url(#bwSteel)" stroke="#2C2A2B" stroke-width="0.9" />
+                      <rect x="320" y="137" width="12" height="63" fill="url(#bwSteel)" stroke="#2C2A2B" stroke-width="0.9" />
+                      <rect x="218" y="137" width="32" height="16" rx="2" fill="url(#bwSteel)" />
+                      <rect x="278" y="137" width="32" height="16" rx="2" fill="url(#bwSteel)" />
+                      <rect x="224" y="148" width="20" height="9" rx="1" fill="#464344" />
+                      <rect x="201" y="151" width="25" height="6" rx="2.5" transform="rotate(-14 218 154)" fill="#121011" />
+                      <rect x="284" y="148" width="20" height="9" rx="1" fill="#464344" />
+                      <rect x="280" y="151" width="22" height="6" rx="2.5" transform="rotate(14 288 154)" fill="#121011" />
+                      <line x1="231" y1="157" x2="231" y2="177" stroke="#E0DEDE" stroke-width="1.4" opacity="0.85" />
+                      <line x1="237" y1="157" x2="237" y2="177" stroke="#C5C2C2" stroke-width="1.2" opacity="0.7" />
+                      <path d="M222,175 L246,175 L243,191 L225,191 Z" fill="#F0EFEF" stroke="#4D4A4B" stroke-width="1" />
+                      <line x1="264" y1="139" x2="253" y2="176" stroke="#CFCFCF" stroke-width="2.2" />
+                      <path d="M250,174 Q243,160 252,148 Q258,139 253,128" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+                      <path d="M256,173 Q263,162 257,151" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.28" />
+                      <rect x="192" y="195" width="144" height="12" rx="1" fill="url(#bwSteel)" stroke="#242223" stroke-width="1" />
+
+                      <path d="M126,116 Q152,118 184,142 L203,152 L198,162 Q168,150 132,140 Z" fill="#6F6C6D" />
+                      <path d="M92,126 Q98,108 118,108 Q138,108 148,124 L162,210 L82,210 Z" fill="#3B3839" />
+                      <path d="M116,130 L147,128 L161,210 L114,210 Z" fill="#1F1D1E" />
+                      <path d="M118,109 L126,132" stroke="#181617" stroke-width="4" />
+                      <path d="M135,110 L141,131" stroke="#181617" stroke-width="3.5" />
+                      <path d="M114,126 Q104,154 128,166 L186,162 L187,151 L134,152 Q122,144 128,124 Z" fill="#8C898A" />
+                      <circle cx="192" cy="156" r="6.5" fill="#B5B2B2" />
+                      <path d="M188,160 L212,160 L215,186 L185,186 Z" fill="url(#bwSteel)" stroke="#2E2C2D" stroke-width="1" />
+                      <path d="M187,164 Q176,168 185,179" fill="none" stroke="#2E2C2D" stroke-width="2" />
+                      <rect x="116" y="88" width="16" height="22" rx="4" fill="#AEABAC" />
+                      <circle cx="129" cy="76" r="18" fill="#BEBCBC" />
+                      <path d="M144,72 L150,80 L143,83" fill="#BEBCBC" />
+                      <ellipse cx="120" cy="77" rx="3.2" ry="4.8" fill="#A3A0A0" />
+                      <line x1="138" y1="73" x2="143" y2="73" stroke="#2A2728" stroke-width="1.5" />
+                      <path d="M112,72 Q111,88 122,92" fill="#2A2728" />
+                      <path d="M107,71 Q109,50 131,51 Q147,52 149,68 Z" fill="#1C1A1B" />
+                      <path d="M126,65 L162,69 L158,74 L126,71 Z" fill="#121011" />
+
+                      <rect x="0" y="206" width="400" height="59" fill="url(#bwCounter)" />
+                      <line x1="0" y1="206" x2="400" y2="206" stroke="#6E6B6C" stroke-width="2" />
+                      <ellipse cx="58" cy="212" rx="22" ry="4" fill="#4A4748" />
+                      <path d="M44,187 L72,187 L68,211 L48,211 Z" fill="#EAE9E9" stroke="#302E2F" stroke-width="1" />
+                      <path d="M71,191 Q78,195 70,203" fill="none" stroke="#EAE9E9" stroke-width="2.5" />
+                      <path d="M55,181 Q52,174 56,168" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.45" />
+                      <path d="M62,182 Q65,175 61,169" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.35" />
+                      <rect x="0" y="0" width="400" height="265" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="10" />
+                    </g>
+                  </svg>
+                </div>
+                <figcaption class="mt-2 font-sans text-[11px] italic text-ink-muted">
+                  Plate I &mdash; Daily calibration at the manual espresso bar.
+                </figcaption>
+              </figure>
+
+              <p class="editorial-dropcap">
+                The Basecamp operates across two upstairs university-corridor spaces in Selangor, pairing the convivial spirit of a Malaysian <em>mamak</em> hangout with semi fast-food discipline. Serving manual espresso, specialty matcha, smashed burgers, and desserts alongside board games and hourly console play, the cafe illustrates how a young founder builds durable unit economics without inflating overhead or hardening its atmosphere.
+              </p>
+
+              <p class="mt-4">
+                Drawing on an 11-page field interview conducted with founder <strong class="font-semibold text-ink">Encik Muhammad Harith Mirza</strong> (age 27), staff, and patrons &mdash; corroborated by public branch listings &mdash; this article examines how leadership style, purchasing control, and deliberately restrained systems sustain two high-density late-night outlets.
+              </p>
+            </div>
+
+            <!-- Numbered Article Sections -->
+            <div class="mt-10 space-y-10 border-t border-paper-rule pt-9">
+
+              <!-- 1. Leadership & Gen Z Workforce -->
+              <article>
+                <h2 class="text-[12.5px] font-bold uppercase tracking-[0.11em] text-ink">
+                  1. Leadership &amp; Gen Z Workforce
+                </h2>
+
+                <blockquote class="mt-4 border-l-[3px] border-l-maroon bg-paper-soft px-5 py-4 sm:px-6">
+                  <p class="font-serif text-[16px] italic leading-[1.7] text-ink">
+                    &ldquo;The atmosphere is genuinely relaxed, yet we guard our KPIs very closely. Base salary is separate from bonuses &mdash; whenever the team hits daily sales targets, everyone earns a bonus. Casual in setting, professional in execution.&rdquo;
+                  </p>
+                  <footer class="mt-2.5 text-[11.5px] font-semibold text-maroon">
+                    &mdash; Encik Muhammad Harith Mirza, Owner (Age 27)
+                  </footer>
+                </blockquote>
+
+                <p class="mt-4 font-serif text-[16px] leading-[1.82] text-ink-body">
+                  With crews composed almost entirely of Generation Z staff aged 20 to 22, Encik Harith avoids rigid command styles that typically drive food-service turnover. During quiet periods after duties conclude, he adopts a peer-like rapport &mdash; even joining staff for games &mdash; while preserving clear authority and delegation. Explicit boundaries ensure the owner focuses on physical oversight rather than attempting to run every station personally.
+                </p>
+              </article>
+
+              <!-- 2. Inventory Control & Pricing Discipline -->
+              <article class="border-t border-paper-ruleSoft pt-8">
+                <h2 class="text-[12.5px] font-bold uppercase tracking-[0.11em] text-ink">
+                  2. Inventory Control &amp; Pricing Discipline
+                </h2>
+                <p class="mt-3.5 font-serif text-[16px] leading-[1.82] text-ink-body">
+                  Menu and scheduling decisions combine monthly financial statements with direct floor observation so new additions never bottleneck kitchen flow. Stock replenishment runs strictly on weekly counts drafted by assigned crew and personally verified by Encik Harith before supplier orders are released. Drawing on post-SPM experience at Nando&rsquo;s and Domino&rsquo;s, core ingredients are cross-utilized across multiple dishes to broaden choice while minimizing daily spoilage.
+                </p>
+                <p class="mt-4 font-serif text-[16px] leading-[1.82] text-ink-body">
+                  Rather than adjusting menu boards yearly when commodity costs swing, prices are buffered to hold steady over a five-year horizon. Public listings place typical patron spend at RM20 to RM40, anchored by coffee (RM11&ndash;RM14), matcha (~RM16), and signature burgers (RM24).
+                </p>
+              </article>
+
+              <!-- 3. Lean Systems & Regulatory Posture -->
+              <article class="border-t border-paper-ruleSoft pt-8">
+                <h2 class="text-[12.5px] font-bold uppercase tracking-[0.11em] text-ink">
+                  3. Lean Systems &amp; Regulatory Posture
+                </h2>
+                <p class="mt-3.5 font-serif text-[16px] leading-[1.82] text-ink-body">
+                  During its opening two to three months in Seksyen 7, Encik Harith worked shifts directly alongside a minimal team to protect cash flow while resolving early local-council requirements. Technology remains intentionally utilitarian: baristas calibrate manual espresso machines daily rather than relying on automated dispensers; orders run through the free tier of Loyverse POS (30-day dashboard) with paper kitchen tickets and outsourced monthly accounting. Lacking drive-thru access in upstairs premises, delivery operates solely via GrabFood and WhatsApp&ndash;Lalamove dispatch. Full-time wages exceed statutory minimums, business tax is met, zakat is planned, and future SST implementation remains under review.
+                </p>
+              </article>
+
+              <!-- 4. Stakeholder Perspectives -->
+              <article class="border-t border-paper-ruleSoft pt-8">
+                <h2 class="text-[12.5px] font-bold uppercase tracking-[0.11em] text-ink">
+                  4. Stakeholder Perspectives
+                </h2>
+                <div class="mt-5 grid gap-6 sm:grid-cols-2">
+                  <blockquote class="border-l-[3px] border-l-maroon bg-paper-soft px-5 py-4">
+                    <p class="font-serif text-[15px] italic leading-[1.7] text-ink">
+                      &ldquo;Management feels relaxed, yet targets remain clear. Since the cafe was newly launched when I joined, I learned every station hands-on across shifts until proficient.&rdquo;
+                    </p>
+                    <footer class="mt-3 text-[11.5px]">
+                      <div class="font-semibold text-maroon">Encik Muhammad Najwan</div>
+                      <div class="text-ink-muted">Part-Time Crew Member</div>
+                    </footer>
+                  </blockquote>
+
+                  <blockquote class="border-l-[3px] border-l-maroon bg-paper-soft px-5 py-4">
+                    <p class="font-serif text-[15px] italic leading-[1.7] text-ink">
+                      &ldquo;I come here to meet friends and discuss coursework. The staff are welcoming, the food and drinks offer fair value, and the environment stays comfortable for long sessions.&rdquo;
+                    </p>
+                    <footer class="mt-3 text-[11.5px]">
+                      <div class="font-semibold text-maroon">Encik Jazli bin Jeffrey</div>
+                      <div class="text-ink-muted">Regular Patron</div>
+                    </footer>
+                  </blockquote>
+                </div>
+
+                <p class="mt-5 text-[13px] leading-relaxed text-ink-muted">
+                  Independent Google reviews echo these accounts, frequently noting eye-friendly dimmed lighting suited for late-night study, board games, warm hospitality, and brisk crowding after 8:00 PM.
+                </p>
+              </article>
+
+              <!-- Compact References -->
+              <footer class="border-t border-paper-rule pt-5 text-[11.5px] leading-relaxed text-ink-muted">
+                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon">References</div>
+                <ol class="mt-2 list-decimal space-y-1 pl-4">
+                  <li>UiTM Business Management Field Interview Transcript (11 pp.).</li>
+                  <li>Google Reviews &amp; Directory Profile &mdash; <em>Coool Caf&eacute;</em> (thebasecamp shah alam).</li>
+                  <li>Public food, branch &amp; pricing listings &mdash; <em>Cafes in KL</em>, <em>Lemon8 Malaysia</em>, and <em>Magicpin</em> (2025&ndash;2026).</li>
+                  <li>YouTube on-location walkthroughs &mdash; Guan (<em>Seksyen 7</em>, Sep 2026) &amp; Fajar Siddiq (<em>Hillpark</em>, Oct 2026).</li>
+                </ol>
+              </footer>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIDEOS — Clean On-Location Footage
+               =============================================================== -->
+          <section id="videos" class="scroll-mt-24 mt-16 border-t-[3px] border-t-maroon pt-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-ink">
+                Videos
+              </h2>
+              <span class="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                On-Location Branch Footage
+              </span>
+            </div>
+
+            <div class="mt-6 grid gap-6 sm:grid-cols-2">
+              <!-- Shah Alam -->
+              <figure class="video-frame flex flex-col border border-paper-rule bg-paper-soft">
+                <div id="videoSlot-lctGKeTDrm0" class="relative aspect-video w-full overflow-hidden bg-ink">
+                  <img
+                    src="https://i.ytimg.com/vi/lctGKeTDrm0/hqdefault.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/640x360/470A15/FFFFFF?text=thebasecamp+Shah+Alam';"
+                    alt="The Basecamp Shah Alam Seksyen 7 video thumbnail"
+                    class="video-thumb h-full w-full object-cover opacity-85"
+                    loading="lazy"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"></div>
+                  <button
+                    type="button"
+                    onclick="loadVideoEmbed('lctGKeTDrm0', 'The Basecamp Shah Alam Seksyen 7')"
+                    aria-label="Play The Basecamp Shah Alam Seksyen 7 video"
+                    class="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-white/90 bg-maroon/95 text-white transition hover:bg-maroon-accent"
+                  >
+                    <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                  <span class="absolute bottom-2.5 left-2.5 bg-ink/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white tabular-nums">
+                    0:12
+                  </span>
+                </div>
+
+                <figcaption class="flex flex-1 flex-col p-4">
+                  <div class="text-[10.5px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    Seksyen 7 &middot; Sep 2026 &middot; Guan
+                  </div>
+                  <h3 class="mt-1.5 font-serif text-[17px] font-bold leading-snug text-ink">
+                    The Basecamp Shah Alam Seksyen 7
+                  </h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=lctGKeTDrm0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-flex w-fit items-center gap-1 border-b border-maroon/40 pb-0.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-maroon transition hover:border-maroon"
+                  >
+                    Watch on YouTube <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </figcaption>
+              </figure>
+
+              <!-- Puncak Alam -->
+              <figure class="video-frame flex flex-col border border-paper-rule bg-paper-soft">
+                <div id="videoSlot-L52sJBOo6nM" class="relative aspect-video w-full overflow-hidden bg-ink">
+                  <img
+                    src="https://i.ytimg.com/vi/L52sJBOo6nM/hqdefault.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/640x360/470A15/FFFFFF?text=thebasecamp+Puncak+Alam';"
+                    alt="The Base Camp Hillpark Puncak Alam video thumbnail"
+                    class="video-thumb h-full w-full object-cover opacity-85"
+                    loading="lazy"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"></div>
+                  <button
+                    type="button"
+                    onclick="loadVideoEmbed('L52sJBOo6nM', 'The Base Camp, Hillpark, Puncak Alam')"
+                    aria-label="Play The Base Camp Hillpark Puncak Alam video"
+                    class="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-white/90 bg-maroon/95 text-white transition hover:bg-maroon-accent"
+                  >
+                    <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                  <span class="absolute bottom-2.5 left-2.5 bg-ink/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white tabular-nums">
+                    0:59
+                  </span>
+                </div>
+
+                <figcaption class="flex flex-1 flex-col p-4">
+                  <div class="text-[10.5px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    Bandar Hillpark &middot; Oct 2026 &middot; Fajar Siddiq
+                  </div>
+                  <h3 class="mt-1.5 font-serif text-[17px] font-bold leading-snug text-ink">
+                    The Base Camp, Hillpark, Puncak Alam
+                  </h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=L52sJBOo6nM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-flex w-fit items-center gap-1 border-b border-maroon/40 pb-0.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-maroon transition hover:border-maroon"
+                  >
+                    Watch on YouTube <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               INFOGRAPHIC — Distinct Visual Data & Benchmarks (Zero Clutter)
+               =============================================================== -->
+          <section id="infographic" class="scroll-mt-24 mt-16 border-t-[3px] border-t-maroon pt-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-ink">
+                Infographic
+              </h2>
+              <span class="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                Cost Structure &amp; Staffing Allocation
+              </span>
+            </div>
+
+            <div class="mt-6 grid gap-6 lg:grid-cols-12">
+              <!-- Revenue Allocation Donut -->
+              <div class="border border-paper-rule bg-paper-soft p-5 sm:p-6 lg:col-span-7">
+                <div class="flex items-baseline justify-between gap-2 border-b border-paper-rule pb-3">
+                  <h3 class="font-serif text-[17px] font-bold text-ink">
+                    Allocation per RM100 Revenue
+                  </h3>
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-maroon">
+                    Select Row
+                  </span>
+                </div>
+
+                <div class="mt-5 grid items-center gap-6 sm:grid-cols-12">
+                  <div class="flex justify-center sm:col-span-5">
+                    <svg id="budgetDonut" viewBox="0 0 200 200" class="h-44 w-44" role="img" aria-label="Monthly revenue allocation donut chart"></svg>
+                  </div>
+                  <div class="sm:col-span-7">
+                    <div id="donutLegend" class="divide-y divide-paper-ruleSoft border-t border-b border-paper-rule"></div>
+                    <p id="donutDetail" class="mt-4 border-l-2 border-l-maroon bg-white px-3.5 py-2.5 text-[12.5px] leading-relaxed text-ink-body"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shift Staffing Bars -->
+              <div class="border border-paper-rule bg-paper-soft p-5 sm:p-6 lg:col-span-5">
+                <div class="border-b border-paper-rule pb-3">
+                  <h3 class="font-serif text-[17px] font-bold text-ink">
+                    Shift Crew Structure
+                  </h3>
+                </div>
+
+                <div class="mt-5 space-y-6">
+                  <div>
+                    <div class="flex items-baseline justify-between text-[13px]">
+                      <span class="font-semibold text-ink">Launch Phase</span>
+                      <span class="text-xs tabular-nums text-ink-muted">2 + 2 + Owner</span>
+                    </div>
+                    <div class="mt-2 flex h-2.5 overflow-hidden bg-[#E7E1E2]">
+                      <div class="bg-maroon" style="width:28.6%"></div>
+                      <div class="bg-ink" style="width:28.6%"></div>
+                      <div class="bg-maroon-mid" style="width:14.2%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-baseline justify-between text-[13px]">
+                      <span class="font-semibold text-ink">Weekday</span>
+                      <span class="text-xs tabular-nums text-ink-muted">3 Front &middot; 2 Kitchen</span>
+                    </div>
+                    <div class="mt-2 flex h-2.5 overflow-hidden bg-[#E7E1E2]">
+                      <div class="bg-maroon" style="width:42.9%"></div>
+                      <div class="bg-ink" style="width:28.6%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-baseline justify-between text-[13px]">
+                      <span class="font-semibold text-ink">Weekend &amp; Holiday</span>
+                      <span class="text-xs font-semibold tabular-nums text-maroon">4 Front &middot; 3 Kitchen</span>
+                    </div>
+                    <div class="mt-2 flex h-2.5 overflow-hidden bg-[#E7E1E2]">
+                      <div class="bg-maroon" style="width:57.1%"></div>
+                      <div class="bg-ink" style="width:42.9%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-7 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-paper-rule pt-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                  <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 bg-maroon"></span>Front</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 bg-ink"></span>Kitchen</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 bg-maroon-mid"></span>Owner</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Executive Benchmark Strip -->
+            <div class="mt-6 grid grid-cols-2 divide-y divide-paper-rule border border-paper-rule bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+              <div class="p-4 sm:p-5">
+                <div class="font-serif text-xl font-bold tabular-nums text-maroon">23&ndash;25%</div>
+                <div class="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Typical F&amp;B Payroll</div>
+              </div>
+              <div class="border-l border-paper-rule p-4 sm:border-l-0 sm:p-5">
+                <div class="font-serif text-xl font-bold tabular-nums text-ink">3 Crew</div>
+                <div class="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Kitchen Shift Cap</div>
+              </div>
+              <div class="p-4 sm:p-5">
+                <div class="font-serif text-xl font-bold tabular-nums text-ink">Weekly</div>
+                <div class="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Owner-Verified Audit</div>
+              </div>
+              <div class="border-l border-paper-rule p-4 sm:border-l-0 sm:p-5">
+                <div class="font-serif text-xl font-bold tabular-nums text-ink">5 Years</div>
+                <div class="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-ink-muted">Menu Price Horizon</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               OUTLETS — Minimal Branch Directory
+               =============================================================== -->
+          <section id="outlets" class="scroll-mt-24 mt-16 border-t-[3px] border-t-maroon pt-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-ink">
+                Outlets
+              </h2>
+              <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-maroon tabular-nums">
+                Daily &middot; 6:00 PM &ndash; 3:00 AM
+              </span>
+            </div>
+
+            <div class="mt-6 grid divide-y divide-paper-rule border border-paper-rule bg-paper-soft sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <div class="p-6">
+                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon">Branch 01 &middot; Headquarters</div>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-ink">Shah Alam &mdash; Seksyen 7</h3>
+                <p class="mt-2 text-[13.5px] leading-relaxed text-ink-body">
+                  No. 16A, 1, Jalan Plumbum Q7/Q, Seksyen 7, 40000 Shah Alam, Selangor (above Telekung Tea).
+                </p>
+                <div class="mt-3 text-xs font-medium tabular-nums text-ink-muted">
+                  +60 11-2820 3426
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon">Branch 02 &middot; Expansion</div>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-ink">Puncak Alam &mdash; Bandar Hillpark</h3>
+                <p class="mt-2 text-[13.5px] leading-relaxed text-ink-body">
+                  No. 25-1, Jalan Hillpark 11/9, Bandar Hillpark, 42300 Puncak Alam, Selangor.
+                </p>
+                <div class="mt-3 text-xs font-medium text-ink-muted">
+                  Dine-in &middot; GrabFood &middot; Lalamove
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       QUIET INSTITUTIONAL FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-paper-rule border-b-[6px] border-b-maroon-deep bg-paper-soft py-7">
+    <div class="mx-auto flex max-w-[1060px] flex-col items-start justify-between gap-3 px-5 sm:flex-row sm:items-center sm:px-8">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="font-serif text-[1.1rem] font-bold text-ink">thebasecamp</span>
+        <span class="text-xs text-ink-muted">Management Article &middot; Selangor, Malaysia</span>
+      </div>
+      <a href="#top" class="text-[11px] font-semibold uppercase tracking-[0.13em] text-maroon transition hover:text-ink">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPTS — Interactive Donut, Video Loader, Mobile Menu & Scroll Spy
+       ===================================================================== -->
+  <script>
+    const BUDGET_SEGMENTS = [
+      {
+        id: 'cogs',
+        label: 'Raw Ingredients (COGS)',
+        pct: 35,
+        color: '#5C0F1C',
+        detail: 'Variable expenditure on coffee beans, milk, burger inputs, matcha, and desserts, moderated via cross-utilized ingredients.'
+      },
+      {
+        id: 'payroll',
+        label: 'Staff Payroll',
+        pct: 13,
+        color: '#9C2B3D',
+        detail: 'Held roughly 10\u201312 percentage points below typical F&B norms through multi-skilled roles and a three-person kitchen cap.'
+      },
+      {
+        id: 'rent',
+        label: 'Premises Rent',
+        pct: 2,
+        color: '#120E0F',
+        detail: 'Minimal fixed occupancy overhead achieved by leasing first-floor commercial units.'
+      },
+      {
+        id: 'other',
+        label: 'Overhead, Bonuses & Net',
+        pct: 50,
+        color: '#D8CFD0',
+        detail: 'Absorbs utilities, daily sales target bonuses, outsourced accounting, tax, planned zakat, and net profit.'
+      }
+    ];
+
+    let activeSegmentId = 'cogs';
+
+    function renderBudgetDonut() {
+      const svg = document.getElementById('budgetDonut');
+      const legend = document.getElementById('donutLegend');
+      const detail = document.getElementById('donutDetail');
+      if (!svg || !legend) return;
+
+      const r = 74;
+      const cx = 100;
+      const cy = 100;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const arcsHtml = BUDGET_SEGMENTS.map((seg) => {
+        const len = (seg.pct / 100) * circ;
+        const isActive = seg.id === activeSegmentId;
+        const strokeW = isActive ? 22 : 15;
+        const dash = Math.max(0, len - 1.8);
+        const arc = `<circle
+          cx="${cx}" cy="${cy}" r="${r}"
+          fill="none"
+          stroke="${seg.color}"
+          stroke-width="${strokeW}"
+          stroke-dasharray="${dash} ${circ - dash}"
+          stroke-dashoffset="${-offset}"
+          transform="rotate(-90 ${cx} ${cy})"
+          class="donut-seg"
+          opacity="${isActive ? '1' : '0.88'}"
+          role="button"
+          tabindex="0"
+          aria-label="${seg.label}: ${seg.pct} percent"
+          onclick="selectBudgetSegment('${seg.id}')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudgetSegment('${seg.id}');}"
+        />`;
+        offset += len;
+        return arc;
+      }).join('');
+
+      const active = BUDGET_SEGMENTS.find((s) => s.id === activeSegmentId) || BUDGET_SEGMENTS[0];
+      svg.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#EFEAEA" stroke-width="15" />
+        ${arcsHtml}
+        <text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="#120E0F" font-family="Source Serif 4, Georgia, serif" font-size="34" font-weight="700">${active.pct}%</text>
+        <text x="${cx}" y="${cy + 22}" text-anchor="middle" fill="#66595D" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.6">OF RM100</text>
+      `;
+
+      legend.innerHTML = BUDGET_SEGMENTS.map((seg) => {
+        const isActive = seg.id === activeSegmentId;
+        return `
+          <button
+            type="button"
+            onclick="selectBudgetSegment('${seg.id}')"
+            class="flex w-full items-center justify-between px-2.5 py-2.5 text-left text-[13px] transition ${
+              isActive ? 'bg-maroon-soft text-ink' : 'text-ink-body hover:bg-white hover:text-ink'
+            }"
+          >
+            <span class="flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 shrink-0 border border-black/10" style="background:${seg.color}"></span>
+              <span class="${isActive ? 'font-semibold' : 'font-normal'}">${seg.label}</span>
+            </span>
+            <span class="font-serif text-[15px] font-bold tabular-nums text-maroon">${seg.pct}%</span>
+          </button>
+        `;
+      }).join('');
+
+      if (detail) {
+        detail.textContent = active.detail;
+      }
+    }
+
+    function selectBudgetSegment(segId) {
+      activeSegmentId = segId;
+      renderBudgetDonut();
+    }
+
+    function loadVideoEmbed(videoId, title) {
+      const slot = document.getElementById(`videoSlot-${videoId}`);
+      if (!slot) return;
+      try {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.className = 'h-full w-full border-0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        slot.innerHTML = '';
+        slot.appendChild(iframe);
+      } catch (err) {
+        slot.innerHTML = '<div class="flex h-full items-center justify-center p-4 text-center text-xs text-white">Embed unavailable. Use the YouTube link below.</div>';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIco = document.getElementById('menuIconOpen');
+      const closeIco = document.getElementById('menuIconClose');
+      if (!menu || !btn) return;
+
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !opening);
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (openIco) openIco.classList.toggle('hidden', opening);
+      if (closeIco) closeIco.classList.toggle('hidden', !opening);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIco = document.getElementById('menuIconOpen');
+      const closeIco = document.getElementById('menuIconClose');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (openIco) openIco.classList.remove('hidden');
+      if (closeIco) closeIco.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sectionIds = ['article', 'videos', 'infographic', 'outlets'];
+      const navLinks = document.querySelectorAll('[data-nav]');
+      const tocLinks = document.querySelectorAll('[data-toc]');
+
+      function setActive(activeId) {
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('data-nav') === activeId));
+        tocLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('data-toc') === activeId));
+      }
+
+      setActive('article');
+
+      if (!('IntersectionObserver' in window)) return;
+
+      const spyObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-28% 0px -62% 0px', threshold: 0 });
+
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spyObs.observe(el);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBudgetDonut();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
