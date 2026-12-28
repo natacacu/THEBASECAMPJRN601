@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Metadata & Responsive Viewport -->
+  <!-- Metadata, Referrer Policy & Responsive Viewport -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Balancing Gen Z Workplace Culture with Strict Daily Targets in The Basecamp</title>
   <meta
     name="description"
@@ -21,35 +22,37 @@
   <!-- Tailwind CSS CDN & Newsroom Palette -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#FFFFFF',
-            surface: '#F6F5F1',
-            hairline: '#DDD9D0',
-            crimson: {
-              50: '#FBF1F3',
-              600: '#9B2239',
-              700: '#7D172B',
-              800: '#631020',
-              900: '#420A15',
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#FFFFFF',
+              surface: '#F6F5F1',
+              hairline: '#DDD9D0',
+              crimson: {
+                50: '#FBF1F3',
+                600: '#9B2239',
+                700: '#7D172B',
+                800: '#631020',
+                900: '#420A15',
+              },
+              ink: {
+                400: '#6B6660',
+                600: '#44403C',
+                800: '#22201E',
+                950: '#11100F',
+              },
             },
-            ink: {
-              400: '#6B6660',
-              600: '#44403C',
-              800: '#22201E',
-              950: '#11100F',
+            fontFamily: {
+              serif: ['"Newsreader"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
             },
-          },
-          fontFamily: {
-            serif: ['"Newsreader"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
         },
-      },
-    };
+      };
+    }
   </script>
 
   <!-- Minimal Custom Editorial Styles -->
@@ -70,6 +73,7 @@
       font-size: 1.125rem;
       line-height: 1.78;
     }
+
     @media (min-width: 640px) {
       .news-body p {
         font-size: 1.2rem;
@@ -128,7 +132,7 @@
         </figure>
       </header>
 
-      <!-- Verbatim Article Text: Section 1 (Up to INFOGRAPHIC SECOND) -->
+      <!-- Article Text: Section 1 (Up to INFOGRAPHIC SECOND) -->
       <div class="news-body font-serif text-ink-800 space-y-6">
         <p><strong class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-crimson-800">Shah Alam</strong> - The long hours, thin margins, and high staff turnover have long been part of the challenge in Malaysia's food and beverage (F&amp;B) industry. These will continue to test small café owners due to unpredictable costs, busy rush periods, and evolving worker expectations. However The Basecamp Cafe brings a different management approach which pairs a relaxed hangout space with clear revenue goals</p>
 
@@ -298,7 +302,7 @@
         </figcaption>
       </figure>
 
-      <!-- Verbatim Article Text: Section 2 (Up to Espresso Photo) -->
+      <!-- Article Text: Section 2 (Up to Espresso Photo) -->
       <div class="news-body font-serif text-ink-800 space-y-6">
         <p>According to the part time staff, Muhammad Irfan Mohd Zul, cross training allows staff to cover both counter and the kitchen especially during late night rushes, while weekly stock checks keep inventory manageable.</p>
 
@@ -328,7 +332,7 @@
         </figcaption>
       </figure>
 
-      <!-- Verbatim Article Text: POS Paragraph -->
+      <!-- Article Text: POS Paragraph -->
       <div class="news-body font-serif text-ink-800 space-y-6">
         <p>The cafe uses the free version of the Loyverse Point of Sale (POS) system instead of paying monthly subscription fee. As the free plan only provide a 30 days dashboard history, he hires an outsourced monthly accountant that helps convert each month sale data into permanent financial data.</p>
       </div>
@@ -411,14 +415,14 @@
         </figcaption>
       </figure>
 
-      <!-- Verbatim Article Text: Floor Presence & Weekly Stock Takes -->
+      <!-- Article Text: Floor Presence & Weekly Stock Takes -->
       <div class="news-body font-serif text-ink-800 space-y-6">
         <p>Another principle of Harith's management style is staying physically present on ground, he emphasizes that owner must observe real-time customer orders and kitchen flow firsthand to understand the business better and to decide the best. He visits the cafe regularly to track what customers order the most and how smooth his team operate.</p>
 
         <p>The team conduct mandatory weekly stock takes rather than leaving inventory to guesswork. Designated staff submit order requests directly to the boss so that he can double check quantities before placing the order.</p>
       </div>
 
-      <!-- Embedded News Video Report (No Reporter Name Mentioned) -->
+      <!-- Embedded News Video Report -->
       <figure aria-labelledby="video-headline" class="my-9 bg-ink-950 text-white rounded-sm overflow-hidden border border-ink-950">
         <div class="px-5 py-4 border-b border-white/10">
           <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-crimson-100 mb-1">
@@ -433,7 +437,7 @@
         </div>
 
         <div class="relative w-full aspect-video bg-black">
-          <div id="video-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-ink-950 via-crimson-900/65 to-ink-950">
+          <div id="video-placeholder" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-ink-950 via-crimson-900/65 to-ink-950">
             <button
               type="button"
               id="video-pick-btn"
@@ -453,12 +457,43 @@
             <input type="file" id="video-file-input" accept="video/*" class="hidden" />
           </div>
 
-          <video id="local-video" controls playsinline class="hidden w-full h-full object-contain bg-black"></video>
+          <video id="local-video" controls playsinline class="hidden absolute inset-0 z-10 w-full h-full object-contain bg-black"></video>
+
+          <!-- Automatic thumbnail fallback shown on local files (file://) or non-web preview sandboxes -->
+          <a
+            id="video-fallback-link"
+            href="https://www.youtube.com/watch?v=Wc7JMR3g0tk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch Harith Balances Casual Vibe With Daily Cafe Checks on YouTube"
+            class="hidden absolute inset-0 z-10 group bg-ink-950 overflow-hidden"
+          >
+            <img
+              id="video-fallback-thumb"
+              src="https://img.youtube.com/vi/Wc7JMR3g0tk/maxresdefault.jpg"
+              alt="Video thumbnail: Harith Balances Casual Vibe With Daily Cafe Checks"
+              onerror="if(!this.dataset.triedHq){this.dataset.triedHq='1';this.src='https://img.youtube.com/vi/Wc7JMR3g0tk/hqdefault.jpg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/11100f/f6f5f1?text=Watch+on+YouTube';}"
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-[1.02] transition-all duration-300"
+            />
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/35 px-4 text-center">
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-crimson-700 text-white border border-white/25 flex items-center justify-center shadow-xl group-hover:bg-crimson-600 group-hover:scale-105 transition-all">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span class="mt-3 px-3 py-1 rounded bg-black/70 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
+                Play on YouTube
+              </span>
+            </div>
+          </a>
+
           <iframe
             id="embed-video"
+            src="https://www.youtube.com/embed/Wc7JMR3g0tk?rel=0&amp;playsinline=1"
             title="Harith Balances Casual Vibe With Daily Cafe Checks"
-            class="hidden w-full h-full border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            class="absolute inset-0 z-10 w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
           ></iframe>
         </div>
@@ -468,18 +503,34 @@
             <figcaption class="text-xs text-white/70 leading-relaxed max-w-xl">
               Owner Muhammad Harith Mirza Mohd Zakuan, part-time worker Muhammad Najwan Daud and regular customer Jazli Jeffrey speak inside The Basecamp in Seksyen 7, Shah Alam
             </figcaption>
-            <button
-              type="button"
-              id="rundown-toggle"
-              aria-expanded="false"
-              aria-controls="rundown-panel"
-              class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded cursor-pointer transition-colors shrink-0"
-            >
-              <span>Report Rundown</span>
-              <svg id="rundown-icon" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+              <a
+                id="watch-yt-link"
+                href="https://www.youtube.com/watch?v=Wc7JMR3g0tk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-crimson-700 hover:bg-crimson-600 border border-crimson-600 rounded transition-colors"
+              >
+                <span>Watch on YouTube</span>
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <button
+                type="button"
+                id="rundown-toggle"
+                aria-expanded="false"
+                aria-controls="rundown-panel"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded cursor-pointer transition-colors"
+              >
+                <span>Report Rundown</span>
+                <svg id="rundown-icon" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div id="rundown-panel" class="hidden mt-4 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -511,7 +562,7 @@
         </div>
       </figure>
 
-      <!-- Verbatim Article Text: Menu Planning -->
+      <!-- Article Text: Menu Planning -->
       <div class="news-body font-serif text-ink-800 space-y-6">
         <p>Harith plans every new menu item carefully to ensure it fits the kitchen's workflow. Menu planning was inspired by the large chain that repurpose one core ingredient across multiple dishes.</p>
 
@@ -525,153 +576,177 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-hairline bg-ink-950">
             <img
-              src="gambar makanan 1.jpeg"
-              alt="Food served inside The Basecamp cafe in Seksyen 7, Shah Alam"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1b1918/f6f5f1?text=The+Basecamp+Food';"
+              src="https://cdn.coool.cafe/cafes/thebasecamp-shah-alam-the-base-camp-kuala-lumpur-seksyen-7/thebasecamp-shah-alam-the-base-camp-kuala-lumpur-seksyen-7-cafe-photo-02.jpeg"
+              alt="Prepared dishes served at The Basecamp Cafe in Shah Alam"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1b1918/f6f5f1?text=The+Basecamp+Kitchen+Menu';"
               class="w-full h-full object-cover"
             />
           </div>
           <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-hairline bg-ink-950">
             <img
-              src="gambar makanan 2.jpeg"
-              alt="Coffee and iced drinks served at The Basecamp cafe in Shah Alam"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1b1918/f6f5f1?text=The+Basecamp+Drinks';"
+              src="https://cdn.coool.cafe/cafes/thebasecamp-shah-alam-the-base-camp-kuala-lumpur-seksyen-7/thebasecamp-shah-alam-the-base-camp-kuala-lumpur-seksyen-7-cafe-photo-04.jpeg"
+              alt="Coffee and beverages served at The Basecamp Cafe in Shah Alam"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1b1918/f6f5f1?text=The+Basecamp+Beverages';"
               class="w-full h-full object-cover"
             />
           </div>
         </div>
         <figcaption class="mt-2.5 text-xs leading-relaxed text-ink-600">
-          The Basecamp serves casual meals, coffee and iced drinks in Seksyen 7, Shah Alam. The kitchen reuses core ingredients across dishes to speed up late-night prep &mdash; Photos: The Basecamp
+          Menu dishes (left) and beverages (right) served at The Basecamp in Seksyen 7, Shah Alam. Management keeps core ingredients shared across items to protect prep speed and limit waste &mdash; Photos: The Basecamp
         </figcaption>
       </figure>
 
-      <!-- Verbatim Article Text: Costs & Five-Year Pricing Horizon -->
+      <!-- Article Text: Cost Structure & Five-Year Horizon -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>They ensure staff are capable to handle dual job scope to keep overall staff salaries roughly at 13% of monthly revenue. Rent accounts for just 2% of revenue, while Cost of Goods Sold (COGS) averages 35%. They set menu prices with a five year horizon in mind to ensure they can still maintain their price for a long time despite the price of goods keep rising.</p>
+        <p>They ensure staff are capable to handle dual job scope to keep overall staff salaries roughly at 13% of monthly revenue. Rent accounts for just 2% of revenue, while Cost of Goods Sold (COGS) averages 35%. They sets menu prices with a five year horizon in mind to ensure they can still maintain their price for a long time despite the price of goods are keep rising.</p>
       </div>
 
-      <!-- Inline Infographic: Cost Share Donut (masukkan infographic first) -->
+      <!-- Inline Infographic: Monthly Cost Share (INFOGRAPHIC FIRST) -->
       <figure aria-labelledby="cost-title" class="my-9 bg-surface border border-hairline border-t-[3px] border-t-crimson-700 rounded-sm p-5 sm:p-6">
-        <div class="pb-4 border-b border-hairline">
+        <div class="pb-4 border-b border-hairline mb-5">
           <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-crimson-800 mb-1">
             Infographic
           </div>
           <h3 id="cost-title" class="font-serif text-xl sm:text-2xl font-bold text-ink-950 leading-tight">
-            Ingredients Take the Biggest Share of Cafe Costs
+            Ingredients and Wages Take Half of Monthly Costs
           </h3>
           <p class="mt-1.5 text-xs sm:text-[13px] text-ink-600 leading-snug max-w-xl">
-            Owner estimates show food and drink costs outpace cross-trained wages and first-floor rent each month
+            Owner estimates place Cost of Goods Sold at 35%, staff salaries at 13% and first-floor rent at 2% of monthly revenue
           </p>
         </div>
 
-        <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-paper border border-hairline rounded-sm p-5">
-          <!-- SVG Donut (r = 15.9155 => circumference = 100) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Donut Chart -->
           <div class="md:col-span-5 flex items-center justify-center">
-            <div class="relative w-48 h-48 sm:w-52 sm:h-52">
-              <svg viewBox="0 0 42 42" class="w-full h-full -rotate-90" role="img" aria-label="Donut chart showing cost estimates: 35% COGS, 13% Wages, 2% Rent, 50% Other Operating Costs">
-                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#F6F5F1" stroke-width="5.5"></circle>
-                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#631020" stroke-width="5.5" stroke-dasharray="35 65" stroke-dashoffset="0" data-seg="cogs" class="donut-arc cursor-pointer"></circle>
-                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#9B2239" stroke-width="5.5" stroke-dasharray="13 87" stroke-dashoffset="-35" data-seg="payroll" class="donut-arc cursor-pointer"></circle>
-                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#11100F" stroke-width="5.5" stroke-dasharray="2 98" stroke-dashoffset="-48" data-seg="rent" class="donut-arc cursor-pointer"></circle>
-                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#CFCBC2" stroke-width="5.5" stroke-dasharray="50 50" stroke-dashoffset="-50" data-seg="balance" class="donut-arc cursor-pointer"></circle>
+            <div class="relative w-52 h-52 sm:w-56 sm:h-56">
+              <svg id="cost-donut" viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Monthly cost share donut chart">
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#E8E4DC" stroke-width="26"></circle>
+                <g id="donut-segments" transform="rotate(-90 100 100)"></g>
               </svg>
-
-              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
-                <span id="donut-pct" class="font-mono text-3xl sm:text-4xl font-semibold text-crimson-800 leading-none">35%</span>
-                <span id="donut-name" class="mt-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-400">COGS</span>
+              <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                <span id="donut-pct" class="font-mono text-3xl sm:text-4xl font-semibold text-crimson-700 leading-none">35%</span>
+                <span id="donut-label" class="mt-1.5 text-xs font-semibold text-ink-950 leading-tight">COGS</span>
+                <span class="mt-1 text-[10px] uppercase tracking-[0.1em] text-ink-400">Est. Share</span>
               </div>
             </div>
           </div>
 
-          <!-- Interactive Cost Bars -->
-          <div class="md:col-span-7 space-y-2">
-            <button type="button" data-seg="cogs" class="cost-btn w-full text-left p-3 rounded-sm border transition-colors cursor-pointer bg-crimson-50/70 border-crimson-700">
-              <div class="flex items-center justify-between gap-2 text-xs sm:text-[13px]">
-                <span class="inline-flex items-center gap-2 font-semibold text-ink-950">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-crimson-800 shrink-0"></span>
-                  Cost of Goods Sold (COGS)
+          <!-- Synchronized Breakdown List -->
+          <div class="md:col-span-7 space-y-2.5" id="cost-breakdown" role="list" aria-label="Cost categories">
+            <button
+              type="button"
+              data-cost="cogs"
+              class="cost-row w-full text-left bg-paper border border-crimson-700/40 rounded-sm p-3.5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-ink-950">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-crimson-700 shrink-0"></span>
+                  COGS (Ingredients)
                 </span>
-                <span class="font-mono font-semibold text-ink-950 shrink-0">35%</span>
+                <span class="font-mono text-sm font-semibold text-crimson-700">35%</span>
               </div>
-              <div class="mt-1.5 w-full h-1.5 bg-surface rounded overflow-hidden">
-                <div class="h-full bg-crimson-800" style="width: 35%"></div>
+              <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                <div class="h-full bg-crimson-700 rounded-full" style="width: 35%"></div>
               </div>
+              <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
+                Managed with weekly stock takes and shared ingredients across dishes
+              </p>
             </button>
 
-            <button type="button" data-seg="payroll" class="cost-btn w-full text-left p-3 rounded-sm border transition-colors cursor-pointer bg-paper border-hairline hover:border-ink-400">
-              <div class="flex items-center justify-between gap-2 text-xs sm:text-[13px]">
-                <span class="inline-flex items-center gap-2 font-semibold text-ink-950">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-crimson-600 shrink-0"></span>
-                  Staff Wages (Cross-Trained)
-                </span>
-                <span class="font-mono font-semibold text-ink-950 shrink-0">13%</span>
-              </div>
-              <div class="mt-1.5 w-full h-1.5 bg-surface rounded overflow-hidden">
-                <div class="h-full bg-crimson-600" style="width: 13%"></div>
-              </div>
-            </button>
-
-            <button type="button" data-seg="rent" class="cost-btn w-full text-left p-3 rounded-sm border transition-colors cursor-pointer bg-paper border-hairline hover:border-ink-400">
-              <div class="flex items-center justify-between gap-2 text-xs sm:text-[13px]">
-                <span class="inline-flex items-center gap-2 font-semibold text-ink-950">
+            <button
+              type="button"
+              data-cost="wages"
+              class="cost-row w-full text-left bg-paper border border-hairline hover:border-ink-400 rounded-sm p-3.5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-ink-950">
                   <span class="w-2.5 h-2.5 rounded-sm bg-ink-950 shrink-0"></span>
+                  Staff Salaries
+                </span>
+                <span class="font-mono text-sm font-semibold text-ink-950">13%</span>
+              </div>
+              <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                <div class="h-full bg-ink-950 rounded-full" style="width: 13%"></div>
+              </div>
+              <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
+                Cross-trained workers handle dual roles across front counter and kitchen
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-cost="rent"
+              class="cost-row w-full text-left bg-paper border border-hairline hover:border-ink-400 rounded-sm p-3.5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-ink-950">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-crimson-600 shrink-0"></span>
                   First-Floor Rent
                 </span>
-                <span class="font-mono font-semibold text-ink-950 shrink-0">2%</span>
+                <span class="font-mono text-sm font-semibold text-crimson-600">2%</span>
               </div>
-              <div class="mt-1.5 w-full h-1.5 bg-surface rounded overflow-hidden">
-                <div class="h-full bg-ink-950" style="width: 2%"></div>
+              <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                <div class="h-full bg-crimson-600 rounded-full" style="width: 2%"></div>
               </div>
-            </button>
-
-            <button type="button" data-seg="balance" class="cost-btn w-full text-left p-3 rounded-sm border transition-colors cursor-pointer bg-paper border-hairline hover:border-ink-400">
-              <div class="flex items-center justify-between gap-2 text-xs sm:text-[13px]">
-                <span class="inline-flex items-center gap-2 font-semibold text-ink-950">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-[#CFCBC2] shrink-0"></span>
-                  Other Costs and Margin
-                </span>
-                <span class="font-mono font-semibold text-ink-950 shrink-0">50%</span>
-              </div>
-              <div class="mt-1.5 w-full h-1.5 bg-surface rounded overflow-hidden">
-                <div class="h-full bg-[#B9B4AA]" style="width: 50%"></div>
-              </div>
-            </button>
-
-            <div class="pt-2.5 border-t border-hairline">
-              <p id="donut-desc" class="text-xs leading-relaxed text-ink-600">
-                Fluctuating food and drink ingredients absorb roughly 35% of monthly sales, so staff run weekly stock counts and share core ingredients across dishes
+              <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
+                First-floor lot keeps rental share low despite having no drive-thru
               </p>
-            </div>
+            </button>
+
+            <button
+              type="button"
+              data-cost="other"
+              class="cost-row w-full text-left bg-paper border border-hairline hover:border-ink-400 rounded-sm p-3.5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-ink-950">
+                  <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: #C8C2B8;"></span>
+                  Other Overheads &amp; Balance
+                </span>
+                <span class="font-mono text-sm font-semibold text-ink-600">50%</span>
+              </div>
+              <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                <div class="h-full rounded-full" style="width: 50%; background-color: #C8C2B8;"></div>
+              </div>
+              <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
+                Remaining share covers utilities, upkeep, outsourced accounting and operating balance
+              </p>
+            </button>
           </div>
         </div>
 
-        <figcaption class="mt-3 text-[11px] leading-relaxed text-ink-400">
-          Owner estimates reflect monthly cost shares rather than audited statements. Select a slice or bar to inspect each share &mdash; Source: Muhammad Harith Mirza Mohd Zakuan
+        <figcaption class="mt-4 text-[11px] leading-relaxed text-ink-400">
+          Select a slice or row to highlight its estimated share. Percentages reflect owner estimates from interviews at The Basecamp Cafe, Shah Alam
         </figcaption>
       </figure>
 
-      <!-- Verbatim Article Text: Delivery, Customer Quote & Closing -->
+      <!-- Article Text: Delivery, Customer Quote & Closing -->
       <div class="news-body font-serif text-ink-800 space-y-6">
         <p>Operating on a first floor premise limits The Basecamp to expand revenue as they cannot offer a drive thru. Therefore, sales also come through GrabFood and direct WhatsApp orders delivered using Lalamove.</p>
 
         <p>A regular customer, Jazli Jeffrey shares that the management style at the front counter is smooth.</p>
 
-        <blockquote class="my-8 pl-5 border-l-[3px] border-crimson-700 py-1 bg-surface/60 pr-5 rounded-r-sm">
-          <p class="font-serif italic text-xl sm:text-[1.35rem] leading-snug text-ink-950 font-medium">"All of the staff are friendly, the customer service is nice and the vibe is comfortable." he said.</p>
+        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
+          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"All of the staff are friendly, the customer service is nice and the vibe is comfortable." he said.</p>
         </blockquote>
 
         <p>Located on the first floor near Universiti Teknologi Mara (UiTM) Shah Alam, this cafe operates daily from 6pm to 3am, making it one of the choice for student to hangout until late night</p>
       </div>
 
+      <!-- Quiet End Rule -->
+      <footer class="mt-12 pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs text-ink-400">
+        <span>The Basecamp Cafe &bull; Seksyen 7, Shah Alam</span>
+        <span>Open daily, 6pm to 3am</span>
+      </footer>
     </article>
   </main>
 
-  <!-- Minimal Toast for Video Picker Feedback -->
+  <!-- Non-blocking Toast Message Container -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded bg-ink-950 text-white text-xs font-medium shadow-lg border border-white/10 opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-sm bg-ink-950 text-white text-xs font-medium shadow-lg opacity-0 translate-y-2 transition-all duration-200"
   ></div>
 
   <!-- Interactive Scripts -->
@@ -684,79 +759,89 @@
          Paste a YouTube watch/embed URL or direct .mp4 URL below to auto-load.
          Leave empty ('') to select a local video clip from your device.
          ===================================================================== */
-      const FIELDWORK_VIDEO_URL = '';
+      const FIELDWORK_VIDEO_URL = 'https://www.youtube.com/watch?v=Wc7JMR3g0tk';
 
       let toastTimer = null;
-      function showToast(msg) {
-        try {
-          const el = document.getElementById('toast');
-          if (!el) return;
-          el.textContent = msg;
-          el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
-          el.classList.add('opacity-100', 'translate-y-0');
-          if (toastTimer) clearTimeout(toastTimer);
-          toastTimer = setTimeout(function () {
-            el.classList.remove('opacity-100', 'translate-y-0');
-            el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-          }, 2500);
-        } catch (err) {
-          console.error('Toast error:', err);
+
+      /* Non-blocking Toast Notification */
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
         }
+        toastTimer = setTimeout(function () {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
       }
 
-      /* Reading Progress Line */
-      function updateProgress() {
-        try {
-          const bar = document.getElementById('progress-bar');
-          if (!bar) return;
-          const scrollTop = window.scrollY || document.documentElement.scrollTop;
-          const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-          const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
-          bar.style.width = pct.toFixed(1) + '%';
-        } catch (err) {
-          console.error('Progress error:', err);
+      /* Reading Progress Hairline */
+      function initProgressBar() {
+        const bar = document.getElementById('progress-bar');
+        if (!bar) return;
+
+        function updateProgress() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          bar.style.width = pct.toFixed(2) + '%';
         }
+
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress, { passive: true });
+        updateProgress();
       }
 
-      /* Shift Roster Infographic Switcher */
-      const rosterStates = {
-        launch: {
-          baristas: '2',
-          baristasNote: 'Worked daily alongside owner with no off days',
-          kitchen: '2',
-          kitchenNote: 'Ran lean kitchen for first two to three months',
-          target: 'Baseline',
-          targetNote: 'Tracked early monthly sales before scaling',
-        },
-        weekday: {
-          baristas: '3',
-          baristasNote: 'Run counter service and espresso bar',
-          kitchen: '2',
-          kitchenNote: 'Keep prep line clear of crowding',
-          target: 'RM3,800',
-          targetNote: 'Unlocks daily team bonus',
-        },
-        weekend: {
-          baristas: '4',
-          baristasNote: 'Added one barista for peak crowds',
-          kitchen: '3',
-          kitchenNote: 'Added one cook to match holiday rush',
-          target: 'RM4,000',
-          targetNote: 'Weekend and holiday sales target',
-        },
-      };
+      /* Infographic: Shift Roster Evolution Switcher */
+      function initRosterChart() {
+        const stages = {
+          launch: {
+            baristas: '2',
+            baristasNote: 'Worked alongside the owner every day',
+            kitchen: '2',
+            kitchenNote: 'No off days during first 2 to 3 months',
+            target: 'Baseline',
+            targetNote: 'Held overheads low to gauge monthly sales',
+          },
+          weekday: {
+            baristas: '3',
+            baristasNote: 'Run counter service and espresso bar',
+            kitchen: '2',
+            kitchenNote: 'Keep prep line clear of crowding',
+            target: 'RM3,800',
+            targetNote: 'Unlocks daily team bonus',
+          },
+          weekend: {
+            baristas: '4',
+            baristasNote: 'Adds one barista for weekend rush',
+            kitchen: '3',
+            kitchenNote: 'Adds one cook without crowding workflow',
+            target: 'RM4,000',
+            targetNote: 'Higher target on weekends and holidays',
+          },
+        };
 
-      function setRosterStage(key) {
-        try {
-          const s = rosterStates[key];
-          if (!s) return;
+        const elBaristas = document.getElementById('roster-baristas');
+        const elBaristasNote = document.getElementById('roster-baristas-note');
+        const elKitchen = document.getElementById('roster-kitchen');
+        const elKitchenNote = document.getElementById('roster-kitchen-note');
+        const elTarget = document.getElementById('roster-target');
+        const elTargetNote = document.getElementById('roster-target-note');
 
-          document.getElementById('roster-baristas').textContent = s.baristas;
-          document.getElementById('roster-baristas-note').textContent = s.baristasNote;
-          document.getElementById('roster-kitchen').textContent = s.kitchen;
-          document.getElementById('roster-kitchen-note').textContent = s.kitchenNote;
-          document.getElementById('roster-target').textContent = s.target;
-          document.getElementById('roster-target-note').textContent = s.targetNote;
+        function setRosterStage(key) {
+          const item = stages[key];
+          if (!item) return;
+
+          if (elBaristas) elBaristas.textContent = item.baristas;
+          if (elBaristasNote) elBaristasNote.textContent = item.baristasNote;
+          if (elKitchen) elKitchen.textContent = item.kitchen;
+          if (elKitchenNote) elKitchenNote.textContent = item.kitchenNote;
+          if (elTarget) elTarget.textContent = item.target;
+          if (elTargetNote) elTargetNote.textContent = item.targetNote;
 
           document.querySelectorAll('.stage-tab').forEach(function (tab) {
             const active = tab.getAttribute('data-stage') === key;
@@ -764,125 +849,202 @@
             tab.classList.toggle('bg-ink-950', active);
             tab.classList.toggle('text-white', active);
             tab.classList.toggle('text-ink-600', !active);
+            tab.classList.toggle('hover:text-ink-950', !active);
           });
 
-          document.querySelectorAll('.roster-bar').forEach(function (row) {
-            const active = row.getAttribute('data-bar') === key;
-            row.classList.toggle('bg-crimson-50/70', active);
-            row.classList.toggle('border-crimson-700/30', active);
-            row.classList.toggle('border-transparent', !active);
+          document.querySelectorAll('.roster-bar').forEach(function (bar) {
+            const active = bar.getAttribute('data-bar') === key;
+            bar.classList.toggle('border-crimson-700/30', active);
+            bar.classList.toggle('bg-crimson-50/70', active);
+            bar.classList.toggle('border-transparent', !active);
           });
-        } catch (err) {
-          console.error('Roster stage error:', err);
         }
-      }
 
-      function initRosterChart() {
         document.querySelectorAll('.stage-tab').forEach(function (tab) {
           tab.addEventListener('click', function () {
             setRosterStage(tab.getAttribute('data-stage'));
           });
         });
+
         document.querySelectorAll('.roster-bar').forEach(function (bar) {
           bar.addEventListener('click', function () {
             setRosterStage(bar.getAttribute('data-bar'));
           });
         });
+
+        setRosterStage('weekday');
       }
 
-      /* Cost Share Donut Infographic (Percentages Only) */
-      const costModel = {
-        cogs: {
-          pct: '35%',
-          shortLabel: 'COGS',
-          desc: 'Fluctuating food and drink ingredients absorb roughly 35% of monthly sales, so staff run weekly stock counts and share core ingredients across dishes',
-        },
-        payroll: {
-          pct: '13%',
-          shortLabel: 'Wages',
-          desc: 'Cross-trained workers cover both counter and kitchen roles, keeping staff wages near 13% while full-time staff earn above the minimum wage',
-        },
-        rent: {
-          pct: '2%',
-          shortLabel: 'Rent',
-          desc: 'First-floor space keeps rent near 2%, though GrabFood and Lalamove riders offset the lack of a drive-through lane',
-        },
-        balance: {
-          pct: '50%',
-          shortLabel: 'Other',
-          desc: 'The remaining 50% covers utilities, outsourced accounting, delivery fees, upkeep and operating margin',
-        },
-      };
+      /* Infographic: Interactive SVG Cost Share Donut */
+      function initDonutChart() {
+        const container = document.getElementById('donut-segments');
+        const centerPct = document.getElementById('donut-pct');
+        const centerLabel = document.getElementById('donut-label');
+        if (!container) return;
 
-      let activeSeg = 'cogs';
+        const segments = [
+          { id: 'cogs', label: 'COGS', pct: 35, color: '#7D172B', textClass: 'text-crimson-700' },
+          { id: 'wages', label: 'Salaries', pct: 13, color: '#11100F', textClass: 'text-ink-950' },
+          { id: 'rent', label: 'Rent', pct: 2, color: '#9B2239', textClass: 'text-crimson-600' },
+          { id: 'other', label: 'Other Costs', pct: 50, color: '#C8C2B8', textClass: 'text-ink-600' },
+        ];
 
-      function renderCostChart() {
-        try {
-          const item = costModel[activeSeg];
-          if (!item) return;
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const radius = 74;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
 
-          document.getElementById('donut-pct').textContent = item.pct;
-          document.getElementById('donut-name').textContent = item.shortLabel;
-          document.getElementById('donut-desc').textContent = item.desc;
-
-          document.querySelectorAll('.donut-arc').forEach(function (arc) {
-            const active = arc.getAttribute('data-seg') === activeSeg;
-            arc.setAttribute('stroke-width', active ? '7' : '5');
-            arc.style.opacity = active ? '1' : '0.45';
-          });
-
-          document.querySelectorAll('.cost-btn').forEach(function (btn) {
-            const active = btn.getAttribute('data-seg') === activeSeg;
-            btn.classList.toggle('bg-crimson-50/70', active);
-            btn.classList.toggle('border-crimson-700', active);
-            btn.classList.toggle('bg-paper', !active);
-            btn.classList.toggle('border-hairline', !active);
-          });
-        } catch (err) {
-          console.error('Cost chart render error:', err);
+        while (container.firstChild) {
+          container.removeChild(container.firstChild);
         }
-      }
 
-      function initCostChart() {
-        document.querySelectorAll('.donut-arc, .cost-btn').forEach(function (el) {
-          const seg = el.getAttribute('data-seg');
-          el.addEventListener('click', function () {
-            activeSeg = seg;
-            renderCostChart();
+        function setActiveSegment(id) {
+          const match = segments.find(function (s) {
+            return s.id === id;
           });
-          el.addEventListener('mouseenter', function () {
-            activeSeg = seg;
-            renderCostChart();
+          if (!match) return;
+
+          if (centerPct) {
+            centerPct.textContent = match.pct + '%';
+            centerPct.classList.remove('text-crimson-700', 'text-ink-950', 'text-crimson-600', 'text-ink-600');
+            centerPct.classList.add(match.textClass);
+          }
+          if (centerLabel) {
+            centerLabel.textContent = match.label;
+          }
+
+          container.querySelectorAll('.donut-arc').forEach(function (arc) {
+            const active = arc.getAttribute('data-cost') === id;
+            arc.setAttribute('stroke-width', active ? '32' : '24');
+            arc.style.opacity = active ? '1' : '0.68';
+          });
+
+          document.querySelectorAll('.cost-row').forEach(function (row) {
+            const active = row.getAttribute('data-cost') === id;
+            row.classList.toggle('border-crimson-700/40', active);
+            row.classList.toggle('ring-1', active);
+            row.classList.toggle('ring-crimson-700/20', active);
+            row.classList.toggle('border-hairline', !active);
+          });
+        }
+
+        segments.forEach(function (seg) {
+          const segLength = (seg.pct / 100) * circumference;
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('cx', '100');
+          circle.setAttribute('cy', '100');
+          circle.setAttribute('r', String(radius));
+          circle.setAttribute('fill', 'none');
+          circle.setAttribute('stroke', seg.color);
+          circle.setAttribute('stroke-width', '26');
+          circle.setAttribute('stroke-dasharray', segLength.toFixed(2) + ' ' + circumference.toFixed(2));
+          circle.setAttribute('stroke-dashoffset', (-offset).toFixed(2));
+          circle.setAttribute('data-cost', seg.id);
+          circle.setAttribute('class', 'donut-arc cursor-pointer');
+
+          circle.addEventListener('mouseenter', function () {
+            setActiveSegment(seg.id);
+          });
+          circle.addEventListener('click', function () {
+            setActiveSegment(seg.id);
+          });
+
+          container.appendChild(circle);
+          offset += segLength;
+        });
+
+        document.querySelectorAll('.cost-row').forEach(function (row) {
+          const id = row.getAttribute('data-cost');
+          row.addEventListener('mouseenter', function () {
+            setActiveSegment(id);
+          });
+          row.addEventListener('click', function () {
+            setActiveSegment(id);
           });
         });
+
+        setActiveSegment('cogs');
       }
 
-      /* Video Player & Rundown Toggle */
-      function parseYouTubeEmbed(url) {
-       id="featured-yt-iframe"
-              src="https://https://www.youtube.com/watch?v=Wc7JMR3g0tk"
-        if (url.includes('youtube.com/embed/')) return url;
+      /* YouTube ID Extractor & Privacy-Enhanced Embed URL Builder */
+      function extractYouTubeId(url) {
+        const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+        if (shortMatch) return shortMatch[1];
+        const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+        if (watchMatch) return watchMatch[1];
+        const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
+        if (shortsMatch) return shortsMatch[1];
+        const embedMatch = url.match(/youtube(?:-nocookie)?\.com\/embed\/([a-zA-Z0-9_-]{6,})/);
+        if (embedMatch) return embedMatch[1];
         return null;
       }
 
+      function parseYouTubeEmbed(url) {
+        const videoId = extractYouTubeId(url);
+        if (!videoId) return null;
+        // Build the clean standard embed URL with inline mobile playback and restricted related suggestions
+        return 'https://www.youtube.com/embed/' + videoId + '?rel=0&playsinline=1';
+      }
+
+      /* Video Player Initialization & Local File Fallback */
       function initVideoPlayer() {
         try {
           const placeholder = document.getElementById('video-placeholder');
           const localVideo = document.getElementById('local-video');
           const embedVideo = document.getElementById('embed-video');
+          const fallbackLink = document.getElementById('video-fallback-link');
+          const fallbackThumb = document.getElementById('video-fallback-thumb');
+          const watchLink = document.getElementById('watch-yt-link');
           const pickBtn = document.getElementById('video-pick-btn');
           const fileInput = document.getElementById('video-file-input');
 
           if (FIELDWORK_VIDEO_URL && FIELDWORK_VIDEO_URL.trim() !== '') {
             const url = FIELDWORK_VIDEO_URL.trim();
+            const ytId = extractYouTubeId(url);
             const yt = parseYouTubeEmbed(url);
-            placeholder.classList.add('hidden');
-            if (yt) {
-              embedVideo.src = yt;
-              embedVideo.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+
+            if (yt && ytId) {
+              const watchUrl = 'https://www.youtube.com/watch?v=' + ytId;
+              if (watchLink) watchLink.href = watchUrl;
+              if (fallbackLink) fallbackLink.href = watchUrl;
+              if (fallbackThumb && !String(fallbackThumb.getAttribute('src') || '').includes(ytId)) {
+                delete fallbackThumb.dataset.triedHq;
+                fallbackThumb.src = 'https://img.youtube.com/vi/' + ytId + '/maxresdefault.jpg';
+              }
+
+              // YouTube requires a real http(s) Referer header (otherwise it shows Error 153).
+              // On file://, about:srcdoc, blob:, data:, or null-origin sandboxes, show the
+              // clickable YouTube thumbnail card instead of a broken iframe.
+              let canEmbedInline = false;
+              try {
+                const proto = window.location.protocol;
+                const origin = window.origin;
+                canEmbedInline = (proto === 'http:' || proto === 'https:') && origin !== 'null';
+              } catch (originErr) {
+                canEmbedInline = false;
+              }
+
+              if (!canEmbedInline) {
+                if (embedVideo) {
+                  embedVideo.removeAttribute('src');
+                  embedVideo.classList.add('hidden');
+                }
+                if (fallbackLink) fallbackLink.classList.remove('hidden');
+              } else {
+                if (fallbackLink) fallbackLink.classList.add('hidden');
+                if (embedVideo && embedVideo.getAttribute('src') !== yt) {
+                  embedVideo.src = yt;
+                }
+                if (embedVideo) embedVideo.classList.remove('hidden');
+              }
             } else {
-              localVideo.src = url;
-              localVideo.classList.remove('hidden');
+              if (fallbackLink) fallbackLink.classList.add('hidden');
+              if (embedVideo) embedVideo.classList.add('hidden');
+              if (localVideo && localVideo.getAttribute('src') !== url) {
+                localVideo.src = url;
+              }
+              if (localVideo) localVideo.classList.remove('hidden');
             }
           }
 
@@ -892,10 +1054,15 @@
             });
             fileInput.addEventListener('change', function (e) {
               const file = e.target.files && e.target.files[0];
-              if (!file) return;
+              if (!file || !localVideo) return;
               try {
                 localVideo.src = URL.createObjectURL(file);
-                placeholder.classList.add('hidden');
+                if (placeholder) placeholder.classList.add('hidden');
+                if (fallbackLink) fallbackLink.classList.add('hidden');
+                if (embedVideo) {
+                  embedVideo.removeAttribute('src');
+                  embedVideo.classList.add('hidden');
+                }
                 localVideo.classList.remove('hidden');
                 localVideo.play().catch(function () {
                   showToast('Video ready — press play to start');
@@ -906,33 +1073,46 @@
               }
             });
           }
-
-          const toggleBtn = document.getElementById('rundown-toggle');
-          const panel = document.getElementById('rundown-panel');
-          const icon = document.getElementById('rundown-icon');
-          if (toggleBtn && panel) {
-            toggleBtn.addEventListener('click', function () {
-              const isOpen = !panel.classList.contains('hidden');
-              panel.classList.toggle('hidden', isOpen);
-              toggleBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-              if (icon) icon.classList.toggle('rotate-180', !isOpen);
-            });
-          }
         } catch (err) {
-          console.error('Video init error:', err);
+          showToast('Video player encountered an issue loading');
         }
       }
 
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress, { passive: true });
-      window.addEventListener('load', function () {
-        initRosterChart();
-        initCostChart();
-        initVideoPlayer();
-        setRosterStage('weekday');
-        renderCostChart();
-        updateProgress();
-      });
+      /* Collapsible Broadcast Report Rundown */
+      function initRundownToggle() {
+        const toggleBtn = document.getElementById('rundown-toggle');
+        const panel = document.getElementById('rundown-panel');
+        const icon = document.getElementById('rundown-icon');
+        if (!toggleBtn || !panel) return;
+
+        toggleBtn.addEventListener('click', function () {
+          const isOpen = !panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', isOpen);
+          toggleBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          if (icon) {
+            icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+          }
+        });
+      }
+
+      /* Start All Interactive Modules Safely */
+      function startApp() {
+        try {
+          initProgressBar();
+          initRosterChart();
+          initDonutChart();
+          initVideoPlayer();
+          initRundownToggle();
+        } catch (err) {
+          showToast('Some page controls could not initialize');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startApp);
+      } else {
+        startApp();
+      }
     })();
   </script>
 </body>
