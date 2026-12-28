@@ -859,10 +859,8 @@
 
       /* Video Player & Rundown Toggle */
       function parseYouTubeEmbed(url) {
-        const s = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
-        if (s) return '<iframe width="560" height="315" src="https://youtu.be/Wc7JMR3g0tk?si=8T6pU1Fft7KYl5Cr/' + s[1];
-        const w = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
-        if (w) return '<iframe width="560" height="315" src="https://youtu.be/Wc7JMR3g0tk?si=8T6pU1Fft7KYl5Cr/' + w[1];
+       id="featured-yt-iframe"
+              src="https://https://www.youtube.com/watch?v=Wc7JMR3g0tk"
         if (url.includes('youtube.com/embed/')) return url;
         return null;
       }
