@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,6 +33,7 @@
               hairline: '#DDD9D0',
               crimson: {
                 50: '#FBF1F3',
+                100: '#F4DADF',
                 600: '#9B2239',
                 700: '#7D172B',
                 800: '#631020',
@@ -92,7 +94,7 @@
   <main class="max-w-3xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24">
     <article>
 
-      <!-- Headline, Subheadline, Dateline & Lead Photograph -->
+      <!-- Headline, Subheadline, Standardized Byline (No Bullet Dot) & Lead Photograph -->
       <header class="pb-8 border-b border-hairline mb-9">
         <h1 class="font-serif text-3xl sm:text-[2.65rem] lg:text-[2.95rem] font-bold tracking-tight text-ink-950 leading-[1.12]">
           Balancing Gen Z Workplace Culture with Strict Daily Targets in The Basecamp
@@ -102,13 +104,13 @@
           A Shah Alam cafe pairs casual leadership with daily sales goals, lean shifts and weekly stock checks
         </p>
 
-        <div class="mt-5 pt-4 border-t border-hairline flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-400">
-          <span class="uppercase tracking-[0.1em] font-semibold text-crimson-800">By Natasya Samad, Adawiah Muhamad, Syasya Nizam & Sabrina Hasnulali</span>
-          <span aria-hidden="true">&bull;</span>
-          <time datetime="2026-12-28">Shah Alam - Dec 28, 2026</time>
+        <!-- Standardized byline & publication date layout without bullet dot -->
+        <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs">
+          <span class="uppercase tracking-[0.08em] font-semibold text-crimson-800">By Natasya Samad, Adawiah Muhamad, Syasya Nizam &amp; Sabrina Hasnulali</span>
+          <time datetime="2026-12-28" class="text-ink-400 shrink-0">Dec 28, 2026</time>
         </div>
 
-        <!-- Lead Photograph With Direct Instagram Link & News Caption -->
+        <!-- Lead Photograph With Direct Instagram Link & Standardized Photo Credit -->
         <figure class="mt-6">
           <a
             href="https://www.instagram.com/thebasecamp___?cnvx=djl1M2FyNG1pZnI="
@@ -132,52 +134,49 @@
         </figure>
       </header>
 
-      <!-- Article Text: Section 1 (Up to INFOGRAPHIC SECOND) -->
+      <!-- Article Text: Section 1 (Up to Infographic 1) -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p><strong class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-crimson-800">Shah Alam</strong> - The long hours, thin margins, and high staff turnover have long been part of the challenge in Malaysia's food and beverage (F&amp;B) industry. These will continue to test small café owners due to unpredictable costs, busy rush periods, and evolving worker expectations. However The Basecamp Cafe brings a different management approach which pairs a relaxed hangout space with clear revenue goals</p>
+        <p><strong class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-crimson-800">Shah Alam</strong> &mdash; The long hours, thin margins and high staff turnover have long been part of the challenge in Malaysia&rsquo;s food and beverage (F&amp;B) industry. These will continue to test small cafe owners due to unpredictable costs, busy rush periods and evolving worker expectations. However, The Basecamp Cafe brings a different management approach which pairs a relaxed hangout space with clear revenue goals.</p>
 
-        <p>Behind the cafe's unique concept, there is its 27 years old owner, Muhammad Harith Mirza Mohd Zakuan, who describes the business model as a "semi-fast food meets mamak" concept.</p>
+        <p>Behind the cafe&rsquo;s unique concept is its 27-year-old owner, Muhammad Harith Mirza Mohd Zakuan, who describes the business model as a &ldquo;semi-fast food meets mamak&rdquo; concept.</p>
 
-        <blockquote class="my-8 pl-5 border-l-[3px] border-crimson-700 py-1 bg-surface/60 pr-5 rounded-r-sm">
-          <p class="font-serif italic text-xl sm:text-[1.35rem] leading-snug text-ink-950 font-medium">"Our place is relaxed, the concept is relaxed, but in a way our business is very professional," Harith said.</p>
+        <!-- Pull-out Quote 1 (Maintained owner quote — standardized crimson style & name placement) -->
+        <blockquote class="my-8 px-5 py-4 border-l-[3px] border-crimson-700 bg-surface/60 rounded-r-sm">
+          <p class="font-serif italic text-xl sm:text-[1.35rem] leading-snug text-ink-950 font-medium">&ldquo;Our place is relaxed, the concept is relaxed, but in a way our business is very professional.&rdquo;</p>
+          <cite class="block not-italic mt-2.5 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-crimson-800">&mdash; Muhammad Harith Mirza Mohd Zakuan, Owner</cite>
         </blockquote>
 
-        <p>That balance happens with how he manages his staff. In the food and beverages (F&amp;B) sector, retaining young workers is almost difficult. At this cafe, all of the employees are Gen Z aged between 20 and 22. Harith believed that rigid and authoritarian supervision simply pushes them out of door.</p>
+        <p>That balance happens in how he manages his staff. In the F&amp;B sector, retaining young workers is difficult. At this cafe, all of the employees are Gen Z aged between 20 and 22. Harith believes that rigid and authoritarian supervision simply pushes them out the door.</p>
 
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"Gen Z nowadays cannot handle it if it is too strict,"</p>
+        <!-- Merged into story prose from previous standalone grey blockquotes -->
+        <p>&ldquo;Gen Z nowadays cannot handle it if it is too strict,&rdquo; he explains. &ldquo;They do their work fine, but they will start feeling like the place is not right for them if the boss&rsquo;s management style does not fit.&rdquo;</p>
+
+        <p>Harith treats his staff members as peers. When the cafe is quiet and their duties are complete, he lets them unwind and occasionally joins them for a game at the cafe. However, he still sets clear boundaries between himself as the boss and his staff members.</p>
+
+        <p>Harith ties performance directly to daily Key Performance Indicators (KPI) to ensure the casual environment never overshadows the commercial focus. Whenever the cafe hits specific daily sales targets, staff members receive daily bonuses separate from their fixed monthly salary.</p>
+
+        <p>Part-time staff member Muhammad Irfan Mohd Zul stated that the daily bonus structure gives the team a clear sense of teamwork during busy shifts.</p>
+
+        <!-- Pull-out Quote 2 (Single selected high-impact staff quote — identical crimson style & name placement) -->
+        <blockquote class="my-8 px-5 py-4 border-l-[3px] border-crimson-700 bg-surface/60 rounded-r-sm">
+          <p class="font-serif italic text-xl sm:text-[1.35rem] leading-snug text-ink-950 font-medium">&ldquo;Knowing there is a bonus when we hit the daily target keeps everyone motivated. It feels rewarding when the whole shift pushes together to reach the number.&rdquo;</p>
+          <cite class="block not-italic mt-2.5 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-crimson-800">&mdash; Muhammad Irfan Mohd Zul, Part-time Staff Member</cite>
         </blockquote>
 
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"They do their work fine, but they will start feeling like the place is not right for them if the boss's management style does not fit," he explains.</p>
-        </blockquote>
+        <!-- Najwan quote merged into story prose -->
+        <p>According to another part-time staff member at The Basecamp, Muhammad Najwan Daud, Harith is a chill person, though in terms of sales, he still sets targets for the team to achieve. &ldquo;Harith&rsquo;s leadership style is laid back and casual, however when it comes to sales, he puts a specific amount for us to achieve daily,&rdquo; he said.</p>
 
-        <p>Harith treats his staff as peers. When the cafe is quiet and their duties are complete, he lets his staff unwind and Harith occasionally joins them for a game at the cafe. However, he still sets clear boundaries between him as a boss and the staff as the worker.</p>
+        <!-- Formatted RM amounts in thousands with commas -->
+        <p>For weekdays, they target to achieve RM3,800 and for weekends, they target to achieve RM4,000 in revenue a day.</p>
 
-        <p>Harith ties performance directly to daily Key Performance Indicators (KPI) to ensure the casual environment never overshadow the commercial focus. Whenever the cafe hits specific daily sales targets, staff receive daily bonuses separate from their fixed monthly salary.</p>
+        <p>Najwan joined the cafe during the early stage of its opening. He shares that management lacked time to demonstrate formal standard operating procedure (SOP) training sessions for each staff member. Therefore, he learnt stock handling and food and beverage preparation during his shifts.</p>
 
-        <p>The part-time staff member Muhammad Irfan Mohd Zul stated, the daily bonus structure gives the team a clear sense of teamwork during busy shifts.</p>
+        <p>When The Basecamp first opened in Seksyen 7, Harith hired only two baristas and two kitchen staff members. They worked alongside Harith every day, including weekends, for two to three months without an off day. This strategy was used to control risk as the cafe was still new and needed to be managed carefully. It also helped Harith keep overhead low before he knew the cafe&rsquo;s monthly revenue baseline to decide a better management style.</p>
 
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"Knowing there is a bonus when we hit the daily target keeps everyone motivated. It feels rewarding when the whole shift pushes together to reach the number," he explained.</p>
-        </blockquote>
-
-        <p>According to another The Basecamp part time staff, Muhammad Najwan Daud, Harith is a chill person however in term of sales, he still set target to achieve by the staff.</p>
-
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">" Harith's leadership style is laid back and casual however when it comes to sales, he put a specific amount for us to achieve daily," he said.</p>
-        </blockquote>
-
-        <p>For weekday, they target to achieve RM3800 and for weekend they target to achieve RM4000 revenue a day.</p>
-
-        <p>Najwan joined the cafe since the early stage of the cafe opening, he shares that management lack time to demonstrate formal standard operation procedure (SOP) training session for each staff. Therefore, he learnt stock handling, food and beverages preparation during his shift.</p>
-
-        <p>When Basecamp first opened in Seksyen 7, Harith hired only two baristas and two kitchen staff. They worked alongside Harith every day including weekend for two to three months without off day. This strategy used to control risk as the cafe is still new and need to be managed carefully. This also help Harith keep overhead low before he knew the cafe's monthly revenue baseline to decide better management style.</p>
-
-        <p>Today, staff shift can be adjust according to demand and the number of customers. On weekdays, three baristas run the front counter while two staff manage the kitchen. On weekend and public holiday, Harith adds one more staff to be the barista and manage the kitchen. He also plan it carefully as adding too many staff can crowd the kitchen and disrupt the workflow of the cafe.</p>
+        <p>Today, staff shifts can be adjusted according to demand and the number of customers. On weekdays, three baristas run the front counter while two staff members manage the kitchen. On weekends and public holidays, Harith adds one more barista and one more kitchen staff member. He also plans it carefully as adding too many staff members can crowd the kitchen and disrupt the workflow of the cafe.</p>
       </div>
 
-      <!-- Inline Infographic: Shift Roster Evolution (INFOGRAPHIC SECOND) -->
+      <!-- Inline Infographic 1: Staff Members Scaling & Shift Roster -->
       <figure aria-labelledby="roster-title" class="my-9 bg-surface border border-hairline border-t-[3px] border-t-crimson-700 rounded-sm p-5 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-hairline">
           <div>
@@ -185,10 +184,10 @@
               Infographic
             </div>
             <h3 id="roster-title" class="font-serif text-xl sm:text-2xl font-bold text-ink-950 leading-tight">
-              The Basecamp Scales Shifts for Weekend Crowds
+              The Basecamp Scales Staff Members for Weekend Crowds
             </h3>
             <p class="mt-1.5 text-xs sm:text-[13px] text-ink-600 leading-snug max-w-lg">
-              Staffing grew from a four-worker launch crew to seven-person weekend shifts capped to protect kitchen flow
+              Staff members grew from a four-person launch team to seven-person weekend shifts capped to protect kitchen flow
             </p>
           </div>
 
@@ -198,7 +197,7 @@
               role="tab"
               aria-selected="false"
               data-stage="launch"
-              class="stage-tab px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer text-ink-600 hover:text-ink-950"
+              class="stage-tab px-3 py-2 text-xs font-semibold rounded transition-colors cursor-pointer text-ink-600 hover:text-ink-950"
             >
               Launch
             </button>
@@ -207,7 +206,7 @@
               role="tab"
               aria-selected="true"
               data-stage="weekday"
-              class="stage-tab px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer bg-ink-950 text-white"
+              class="stage-tab px-3 py-2 text-xs font-semibold rounded transition-colors cursor-pointer bg-ink-950 text-white"
             >
               Weekday
             </button>
@@ -216,7 +215,7 @@
               role="tab"
               aria-selected="false"
               data-stage="weekend"
-              class="stage-tab px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer text-ink-600 hover:text-ink-950"
+              class="stage-tab px-3 py-2 text-xs font-semibold rounded transition-colors cursor-pointer text-ink-600 hover:text-ink-950"
             >
               Weekend
             </button>
@@ -226,18 +225,18 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
           <div class="bg-paper border border-hairline rounded-sm p-3.5">
             <div class="text-[10.5px] font-semibold uppercase tracking-[0.11em] text-ink-400">Front Baristas</div>
-            <div class="mt-1 flex items-baseline gap-1.5">
+            <div class="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
               <span id="roster-baristas" class="font-mono text-3xl font-semibold text-crimson-700">3</span>
-              <span class="text-xs text-ink-400">staff</span>
+              <span class="text-xs text-ink-400 whitespace-nowrap">staff members</span>
             </div>
             <p id="roster-baristas-note" class="mt-1 text-xs text-ink-600 leading-snug">Run counter service and espresso bar</p>
           </div>
 
           <div class="bg-paper border border-hairline rounded-sm p-3.5">
-            <div class="text-[10.5px] font-semibold uppercase tracking-[0.11em] text-ink-400">Kitchen Crew</div>
-            <div class="mt-1 flex items-baseline gap-1.5">
+            <div class="text-[10.5px] font-semibold uppercase tracking-[0.11em] text-ink-400">Kitchen Team</div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
               <span id="roster-kitchen" class="font-mono text-3xl font-semibold text-ink-950">2</span>
-              <span class="text-xs text-ink-400">staff</span>
+              <span class="text-xs text-ink-400 whitespace-nowrap">staff members</span>
             </div>
             <p id="roster-kitchen-note" class="mt-1 text-xs text-ink-600 leading-snug">Keep prep line clear of crowding</p>
           </div>
@@ -250,9 +249,9 @@
         </div>
 
         <div class="bg-paper border border-hairline rounded-sm p-4 space-y-2.5">
-          <div class="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[0.11em] text-ink-400">
-            <span>Crew Split per Shift</span>
-            <span class="font-mono">Max: 7 Staff</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-ink-400">
+            <span>Staff Members per Shift</span>
+            <span class="font-mono">Max: 7 Staff Members</span>
           </div>
 
           <div data-bar="launch" class="roster-bar p-2 -mx-2 rounded border border-transparent cursor-pointer transition-colors">
@@ -298,23 +297,15 @@
         </div>
 
         <figcaption class="mt-3 text-[11px] leading-relaxed text-ink-400">
-          Daily bonuses stay separate from fixed monthly salaries. Source: Field interviews with Muhammad Harith Mirza Mohd Zakuan and part-time staff in Shah Alam
+          Daily bonuses stay separate from fixed monthly salaries. Source: Field interviews with Muhammad Harith Mirza Mohd Zakuan and part-time staff members in Shah Alam
         </figcaption>
       </figure>
 
-      <!-- Article Text: Section 2 (Up to Espresso Photo) -->
+      <!-- Article Text: Section 2 (Merged quotes for cross-training & espresso equipment) -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>According to the part time staff, Muhammad Irfan Mohd Zul, cross training allows staff to cover both counter and the kitchen especially during late night rushes, while weekly stock checks keep inventory manageable.</p>
+        <p>According to part-time staff member Muhammad Irfan Mohd Zul, cross-training allows staff members to cover both the counter and the kitchen, especially during late-night rushes, while weekly stock checks keep inventory manageable. &ldquo;Everyone here knows how to step in where needed, so even when the crowd builds up at night, we can cover for each other without things getting chaotic,&rdquo; he said.</p>
 
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"Everyone here knows how to step in where needed, so even when the crowd builds up at night, we can cover for each other without things getting chaotic," he said.</p>
-        </blockquote>
-
-        <p>Harith also applies cost discipline to his equipment. He invest into a manual espresso machine that require daily calibration rather than installing the automatic one that usually used by large coffee chain for faster process. He values baristas skill and coffee knowledge over technological advancement.</p>
-
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"For me personally, I would prefer to use a manual espresso machine as the true coffee drinkers really appreciate the outcome from it." he said.</p>
-        </blockquote>
+        <p>Harith also applies cost discipline to his equipment. He invested in a manual espresso machine that requires daily calibration rather than installing an automatic one usually used by large coffee chains for faster processing. He values baristas&rsquo; skill and coffee knowledge over technological advancement. &ldquo;For me personally, I would prefer to use a manual espresso machine as the true coffee drinkers really appreciate the outcome from it,&rdquo; he said.</p>
       </div>
 
       <!-- Verified Manual Espresso Machine Photo -->
@@ -334,20 +325,20 @@
 
       <!-- Article Text: POS Paragraph -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>The cafe uses the free version of the Loyverse Point of Sale (POS) system instead of paying monthly subscription fee. As the free plan only provide a 30 days dashboard history, he hires an outsourced monthly accountant that helps convert each month sale data into permanent financial data.</p>
+        <p>The cafe uses the free version of the Loyverse Point of Sale (POS) system instead of paying a monthly subscription fee. As the free plan only provides a 30-day dashboard history, he hires an outsourced monthly accountant who helps convert each month&rsquo;s sales data into permanent financial records.</p>
       </div>
 
-      <!-- Inline Infographic: 'Old-School' Operations Comparison -->
+      <!-- Inline Infographic 2: 'Old-School' Operations Comparison (Eyebrow & Headline Cleaned) -->
       <figure aria-labelledby="stack-title" class="my-9 bg-surface border border-hairline border-t-[3px] border-t-crimson-700 rounded-sm p-5 sm:p-6">
         <div class="pb-4 border-b border-hairline mb-5 flex items-start justify-between gap-4">
           <div>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-crimson-800 mb-1">
-              <span>Infographic</span>
-              <span class="text-ink-400" aria-hidden="true">&bull;</span>
-              <span class="text-ink-600">Semi-Cafe Meets Mamak Management Style</span>
+            <!-- Standardized eyebrow: bullet dot and 'Semi-Cafe Meets Mamak Management Style' removed -->
+            <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-crimson-800 mb-1">
+              Infographic
             </div>
+            <!-- Removed leading 'How ' from headline -->
             <h3 id="stack-title" class="font-serif text-xl sm:text-2xl font-bold text-ink-950 leading-tight">
-              How The Basecamp Cuts Overhead With &lsquo;Old-School&rsquo; Operations
+              The Basecamp Cuts Overhead With &lsquo;Old-School&rsquo; Operations
             </h3>
             <p class="mt-1.5 text-xs sm:text-[13px] text-ink-600 leading-snug max-w-xl">
               Manual workflows and free software replace recurring tech fees while keeping service simple
@@ -489,12 +480,12 @@
           Comparison of standard cafe tech expenses against manual workflows at The Basecamp Cafe. Source: Operational walkthrough and interviews in Seksyen 7, Shah Alam
         </figcaption>
       </figure>
-            
+
       <!-- Article Text: Floor Presence & Weekly Stock Takes -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>Another principle of Harith's management style is staying physically present on ground, he emphasizes that owner must observe real-time customer orders and kitchen flow firsthand to understand the business better and to decide the best. He visits the cafe regularly to track what customers order the most and how smooth his team operate.</p>
+        <p>Another principle of Harith&rsquo;s management style is staying physically present on the ground. He emphasises that an owner must observe real-time customer orders and kitchen flow firsthand to understand the business better and make the best decisions. He visits the cafe regularly to track what customers order the most and how smoothly his team operates.</p>
 
-        <p>The team conduct mandatory weekly stock takes rather than leaving inventory to guesswork. Designated staff submit order requests directly to the boss so that he can double check quantities before placing the order.</p>
+        <p>The team conducts mandatory weekly stock takes rather than leaving inventory to guesswork. Designated staff members submit order requests directly to Harith so that he can double-check quantities before placing the order.</p>
       </div>
 
       <!-- Embedded News Video Report -->
@@ -507,7 +498,7 @@
             Harith Balances Casual Vibe With Daily Cafe Checks
           </h3>
           <p class="mt-1.5 text-xs sm:text-[13px] text-white/75 leading-snug">
-            The owner, a part-time worker and a regular describe how discipline keeps the cafe running
+            The owner, a part-time staff member and a regular customer describe how discipline keeps the cafe running
           </p>
         </div>
 
@@ -562,9 +553,10 @@
             </div>
           </a>
 
+          <!-- cc_load_policy=1 turns YouTube subtitles on automatically once captions are uploaded -->
           <iframe
             id="embed-video"
-            src="https://www.youtube.com/embed/Wc7JMR3g0tk?rel=0&amp;playsinline=1"
+            src="https://www.youtube.com/embed/Wc7JMR3g0tk?rel=0&amp;playsinline=1&amp;cc_load_policy=1"
             title="Harith Balances Casual Vibe With Daily Cafe Checks"
             class="absolute inset-0 z-10 w-full h-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -576,7 +568,7 @@
         <div class="px-5 py-3.5 border-t border-white/10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <figcaption class="text-xs text-white/70 leading-relaxed max-w-xl">
-              Owner Muhammad Harith Mirza Mohd Zakuan, part-time worker Muhammad Najwan Daud and regular customer Jazli Jeffrey speak inside The Basecamp in Seksyen 7, Shah Alam
+              Owner Muhammad Harith Mirza Mohd Zakuan, part-time staff member Muhammad Najwan Daud and regular customer Jazli Jeffrey speak inside The Basecamp in Seksyen 7, Shah Alam
             </figcaption>
             <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
               <a
@@ -584,7 +576,7 @@
                 href="https://www.youtube.com/watch?v=Wc7JMR3g0tk"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-crimson-700 hover:bg-crimson-600 border border-crimson-600 rounded transition-colors"
+                class="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-crimson-700 hover:bg-crimson-600 border border-crimson-600 rounded transition-colors"
               >
                 <span>Watch on YouTube</span>
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -598,7 +590,7 @@
                 id="rundown-toggle"
                 aria-expanded="false"
                 aria-controls="rundown-panel"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded cursor-pointer transition-colors"
+                class="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded cursor-pointer transition-colors"
               >
                 <span>Report Rundown</span>
                 <svg id="rundown-icon" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -615,7 +607,7 @@
             </div>
             <div class="bg-white/5 border border-white/10 rounded-sm p-3">
               <div class="text-[10.5px] font-semibold uppercase tracking-wider text-crimson-100 mb-1">Owner Interview</div>
-              <p class="text-white/75 leading-relaxed">Harith explains how daily targets and casual leadership fit his Gen Z staff</p>
+              <p class="text-white/75 leading-relaxed">Harith explains how daily targets and casual leadership fit his Gen Z staff members</p>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-sm p-3">
               <div class="text-[10.5px] font-semibold uppercase tracking-wider text-crimson-100 mb-1">Staff and Shifts</div>
@@ -637,13 +629,9 @@
         </div>
       </figure>
 
-      <!-- Article Text: Menu Planning -->
+      <!-- Article Text: Menu Planning (Quote merged into story prose) -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>Harith plans every new menu item carefully to ensure it fits the kitchen's workflow. Menu planning was inspired by the large chain that repurpose one core ingredient across multiple dishes.</p>
-
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"If you add too many menu items or ones that do not contribute anything to the shop, the kitchen will fall apart," he said.</p>
-        </blockquote>
+        <p>Harith plans every new menu item carefully to ensure it fits the kitchen&rsquo;s workflow. Menu planning was inspired by large chains that repurpose one core ingredient across multiple dishes. &ldquo;If you add too many menu items or ones that do not contribute anything to the shop, the kitchen will fall apart,&rdquo; he said.</p>
       </div>
 
       <!-- Verified Side-by-Side Food & Drinks Photographs -->
@@ -673,41 +661,42 @@
 
       <!-- Article Text: Cost Structure & Five-Year Horizon -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>They ensure staff are capable to handle dual job scope to keep overall staff salaries roughly at 13% of monthly revenue. Rent accounts for just 2% of revenue, while Cost of Goods Sold (COGS) averages 35%. They sets menu prices with a five year horizon in mind to ensure they can still maintain their price for a long time despite the price of goods are keep rising.</p>
+        <p>They ensure staff members are capable of handling dual job scopes to keep overall staff salaries roughly at 13% of monthly revenue. Rent accounts for just 2% of revenue, while Cost of Goods Sold (COGS) averages 35%. They set menu prices with a five-year horizon in mind to ensure they can still maintain their prices for a long time despite rising prices of goods.</p>
       </div>
 
-      <!-- Inline Infographic: Monthly Cost Share (INFOGRAPHIC FIRST) -->
-      <figure aria-labelledby="cost-title" class="my-9 bg-surface border border-hairline border-t-[3px] border-t-crimson-700 rounded-sm p-5 sm:p-6">
+      <!-- Inline Infographic 3: Monthly Revenue Share (Corrected Headline & Math Accuracy) -->
+      <figure aria-labelledby="revenue-title" class="my-9 bg-surface border border-hairline border-t-[3px] border-t-crimson-700 rounded-sm p-5 sm:p-6">
         <div class="pb-4 border-b border-hairline mb-5">
           <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-crimson-800 mb-1">
             Infographic
           </div>
-          <h3 id="cost-title" class="font-serif text-xl sm:text-2xl font-bold text-ink-950 leading-tight">
-            Ingredients and Wages Take Half of Monthly Costs
+          <!-- Accurate headline: COGS (35%) + Salaries (13%) + Rent (2%) = 50% of monthly revenue (not monthly costs) -->
+          <h3 id="revenue-title" class="font-serif text-xl sm:text-2xl font-bold text-ink-950 leading-tight">
+            Ingredients, Salaries and Rent Take Half of Monthly Revenue
           </h3>
           <p class="mt-1.5 text-xs sm:text-[13px] text-ink-600 leading-snug max-w-xl">
-            Owner estimates place Cost of Goods Sold at 35%, staff salaries at 13% and first-floor rent at 2% of monthly revenue
+            Owner estimates place Cost of Goods Sold (COGS) at 35%, staff salaries at 13% and first-floor rent at 2% of monthly revenue
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <!-- Interactive SVG Donut Chart -->
+          <!-- Interactive SVG Donut Chart (Share of Monthly Revenue = 100%) -->
           <div class="md:col-span-5 flex items-center justify-center">
             <div class="relative w-52 h-52 sm:w-56 sm:h-56">
-              <svg id="cost-donut" viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Monthly cost share donut chart">
+              <svg id="revenue-donut" viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Monthly revenue allocation donut chart">
                 <circle cx="100" cy="100" r="74" fill="none" stroke="#E8E4DC" stroke-width="26"></circle>
                 <g id="donut-segments" transform="rotate(-90 100 100)"></g>
               </svg>
               <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-6">
                 <span id="donut-pct" class="font-mono text-3xl sm:text-4xl font-semibold text-crimson-700 leading-none">35%</span>
                 <span id="donut-label" class="mt-1.5 text-xs font-semibold text-ink-950 leading-tight">COGS</span>
-                <span class="mt-1 text-[10px] uppercase tracking-[0.1em] text-ink-400">Est. Share</span>
+                <span class="mt-1 text-[10px] uppercase tracking-[0.1em] text-ink-400">of Revenue</span>
               </div>
             </div>
           </div>
 
-          <!-- Synchronized Breakdown List -->
-          <div class="md:col-span-7 space-y-2.5" id="cost-breakdown" role="list" aria-label="Cost categories">
+          <!-- Synchronized Monthly Revenue Breakdown List -->
+          <div class="md:col-span-7 space-y-2.5" id="cost-breakdown" role="list" aria-label="Share of monthly revenue">
             <button
               type="button"
               data-cost="cogs"
@@ -716,15 +705,15 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-ink-950">
                   <span class="w-2.5 h-2.5 rounded-sm bg-crimson-700 shrink-0"></span>
-                  COGS (Ingredients)
+                  COGS (Ingredients &amp; Direct Goods)
                 </span>
-                <span class="font-mono text-sm font-semibold text-crimson-700">35%</span>
+                <span class="font-mono text-sm font-semibold text-crimson-700 shrink-0">35%</span>
               </div>
               <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
                 <div class="h-full bg-crimson-700 rounded-full" style="width: 35%"></div>
               </div>
               <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
-                Managed with weekly stock takes and shared ingredients across dishes
+                Managed with weekly stock takes and shared core ingredients across dishes
               </p>
             </button>
 
@@ -738,13 +727,13 @@
                   <span class="w-2.5 h-2.5 rounded-sm bg-ink-950 shrink-0"></span>
                   Staff Salaries
                 </span>
-                <span class="font-mono text-sm font-semibold text-ink-950">13%</span>
+                <span class="font-mono text-sm font-semibold text-ink-950 shrink-0">13%</span>
               </div>
               <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
                 <div class="h-full bg-ink-950 rounded-full" style="width: 13%"></div>
               </div>
               <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
-                Cross-trained workers handle dual roles across front counter and kitchen
+                Cross-trained staff members handle dual roles across front counter and kitchen
               </p>
             </button>
 
@@ -758,7 +747,7 @@
                   <span class="w-2.5 h-2.5 rounded-sm bg-crimson-600 shrink-0"></span>
                   First-Floor Rent
                 </span>
-                <span class="font-mono text-sm font-semibold text-crimson-600">2%</span>
+                <span class="font-mono text-sm font-semibold text-crimson-600 shrink-0">2%</span>
               </div>
               <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
                 <div class="h-full bg-crimson-600 rounded-full" style="width: 2%"></div>
@@ -776,43 +765,33 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-ink-950">
                   <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: #C8C2B8;"></span>
-                  Other Overheads &amp; Balance
+                  Remaining Revenue (Other Overheads &amp; Balance)
                 </span>
-                <span class="font-mono text-sm font-semibold text-ink-600">50%</span>
+                <span class="font-mono text-sm font-semibold text-ink-600 shrink-0">50%</span>
               </div>
               <div class="mt-2 w-full h-1.5 bg-surface rounded-full overflow-hidden">
                 <div class="h-full rounded-full" style="width: 50%; background-color: #C8C2B8;"></div>
               </div>
               <p class="mt-2 text-[11.5px] text-ink-600 leading-snug">
-                Remaining share covers utilities, upkeep, outsourced accounting and operating balance
+                Covers utilities, upkeep, delivery fees, outsourced accounting and remaining operating balance
               </p>
             </button>
           </div>
         </div>
 
         <figcaption class="mt-4 text-[11px] leading-relaxed text-ink-400">
-          Select a slice or row to highlight its estimated share. Percentages reflect owner estimates from interviews at The Basecamp Cafe, Shah Alam
+          Select a slice or row to highlight its estimated share of monthly revenue. Percentages add up to 100% of revenue and reflect owner estimates from interviews at The Basecamp Cafe, Shah Alam
         </figcaption>
       </figure>
 
-      <!-- Article Text: Delivery, Customer Quote & Closing -->
+      <!-- Article Text: Delivery, Customer Quote (Merged) & Closing ('MARA' uppercase) -->
       <div class="news-body font-serif text-ink-800 space-y-6">
-        <p>Operating on a first floor premise limits The Basecamp to expand revenue as they cannot offer a drive thru. Therefore, sales also come through GrabFood and direct WhatsApp orders delivered using Lalamove.</p>
+        <p>Operating on a first-floor premise limits The Basecamp from expanding revenue as they cannot offer a drive-thru. Therefore, sales also come through GrabFood and direct WhatsApp orders delivered using Lalamove.</p>
 
-        <p>A regular customer, Jazli Jeffrey shares that the management style at the front counter is smooth.</p>
+        <p>A regular customer, Jazli Jeffrey, shares that the management style at the front counter is smooth. &ldquo;All of the staff are friendly, the customer service is nice and the vibe is comfortable,&rdquo; he said.</p>
 
-        <blockquote class="my-7 pl-5 border-l-2 border-hairline py-0.5">
-          <p class="font-serif italic text-[1.15em] leading-relaxed text-ink-950">"All of the staff are friendly, the customer service is nice and the vibe is comfortable." he said.</p>
-        </blockquote>
-
-        <p>Located on the first floor near Universiti Teknologi Mara (UiTM) Shah Alam, this cafe operates daily from 6pm to 3am, making it one of the choice for student to hangout until late night</p>
+        <p>Located on the first floor near Universiti Teknologi MARA (UiTM) Shah Alam, this cafe operates daily from 6pm to 3am, making it one of the choices for students to hang out until late at night.</p>
       </div>
-
-      <!-- Quiet End Rule -->
-      <footer class="mt-12 pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs text-ink-400">
-        <span>The Basecamp Cafe &bull; Seksyen 7, Shah Alam</span>
-        <span>Open daily, 6pm to 3am</span>
-      </footer>
     </article>
   </main>
 
@@ -871,7 +850,7 @@
         updateProgress();
       }
 
-      /* Infographic: Shift Roster Evolution Switcher */
+      /* Infographic 1: Staff Members Scaling & Shift Roster Switcher */
       function initRosterChart() {
         const stages = {
           launch: {
@@ -894,7 +873,7 @@
             baristas: '4',
             baristasNote: 'Adds one barista for weekend rush',
             kitchen: '3',
-            kitchenNote: 'Adds one cook without crowding workflow',
+            kitchenNote: 'Adds one kitchen staff member without crowding workflow',
             target: 'RM4,000',
             targetNote: 'Higher target on weekends and holidays',
           },
@@ -950,18 +929,19 @@
         setRosterStage('weekday');
       }
 
-      /* Infographic: Interactive SVG Cost Share Donut */
+      /* Infographic 3: Interactive SVG Monthly Revenue Share Donut */
       function initDonutChart() {
         const container = document.getElementById('donut-segments');
         const centerPct = document.getElementById('donut-pct');
         const centerLabel = document.getElementById('donut-label');
         if (!container) return;
 
+        // Slices represent percentages of monthly revenue (35 + 13 + 2 + 50 = 100%)
         const segments = [
           { id: 'cogs', label: 'COGS', pct: 35, color: '#7D172B', textClass: 'text-crimson-700' },
           { id: 'wages', label: 'Salaries', pct: 13, color: '#11100F', textClass: 'text-ink-950' },
           { id: 'rent', label: 'Rent', pct: 2, color: '#9B2239', textClass: 'text-crimson-600' },
-          { id: 'other', label: 'Other Costs', pct: 50, color: '#C8C2B8', textClass: 'text-ink-600' },
+          { id: 'other', label: 'Remaining', pct: 50, color: '#C8C2B8', textClass: 'text-ink-600' },
         ];
 
         const svgNS = 'http://www.w3.org/2000/svg';
@@ -1041,7 +1021,7 @@
         setActiveSegment('cogs');
       }
 
-      /* YouTube ID Extractor & Privacy-Enhanced Embed URL Builder */
+      /* YouTube ID Extractor & Embed URL Builder (Captions Requested When Available) */
       function extractYouTubeId(url) {
         const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
         if (shortMatch) return shortMatch[1];
@@ -1057,8 +1037,7 @@
       function parseYouTubeEmbed(url) {
         const videoId = extractYouTubeId(url);
         if (!videoId) return null;
-        // Build the clean standard embed URL with inline mobile playback and restricted related suggestions
-        return 'https://www.youtube.com/embed/' + videoId + '?rel=0&playsinline=1';
+        return 'https://www.youtube.com/embed/' + videoId + '?rel=0&playsinline=1&cc_load_policy=1';
       }
 
       /* Video Player Initialization & Local File Fallback */
@@ -1192,3 +1171,4 @@
   </script>
 </body>
 </html>
+```
